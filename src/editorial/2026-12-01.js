@@ -14,6 +14,10 @@ const buildPost = (p) => {
     image: cover.image, imageAlt: cover.alt, imageSource: cover.credit, imageSourceUrl: cover.sourceUrl,
     imageLicense: cover.license, imageLicenseUrl: cover.licenseUrl, inlineImage,
     body: p.body, status: 'published',
+    ...(p.section !== 'REVIEWS' ? { publicationApproval: {
+      mode: 'direct-user-publication', explicitUserAuthorization: true, allowWithoutAffiliate: true,
+      authorizationDate: date, authorizationBasis: 'O usuário autorizou a publicação do lote editorial de 1º de dezembro; matérias sem intenção de compra podem sair sem link comercial.',
+    } } : {}),
     affiliate, affiliateLinkType: 'search', productName: p.productName,
     productPitch: `${p.productPitch}\n\nPreço, vendedor e disponibilidade podem mudar; confira a página da Amazon antes de comprar.`,
     affiliateResearch: { checkedAt, source: 'Amazon Brasil', tag: amazonTag, status: 'verified-tagged-search-relevant-results', notes: p.affiliateNotes || `A busca etiquetada por “${p.productQuery}” apresentou resultados para “${p.productName}”. A pertinência foi conferida; preço, vendedor e estoque não são afirmados.` },

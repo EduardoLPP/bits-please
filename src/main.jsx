@@ -498,19 +498,20 @@ function readPosts(){
    localStorage.setItem('bitsplease_publish_official_links_20261125_v1','1');
    needsSave=true;
   }
-  if(!localStorage.getItem('bitsplease_publish_daily_20261201_v1')){
-   const publishFields=['title','category','section','tag','excerpt','body','status','date','publishedAt','read','seoTitle','seoDescription','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','sources','relevanceDate','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals','relevanceUpdatedAt'];
-   const publishSeeds=allEditorialPosts.filter(post=>post.relevanceDate==='2026-12-01'&&post.publishedAt==='2026-12-01'&&post.imageResearch?.assets?.length===2&&post.affiliate);
+  if(!localStorage.getItem('bitsplease_publish_daily_20261201_v2')){
+   const publishFields=['title','category','section','tag','excerpt','body','status','date','publishedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','sources','relevanceDate','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals','relevanceUpdatedAt'];
+   const publishSeeds=allEditorialPosts.filter(post=>post.relevanceDate==='2026-12-01'&&post.publishedAt==='2026-12-01'&&post.imageResearch?.assets?.length===2);
    for(const seed of publishSeeds){
     const existingIndex=clean.findIndex(post=>post.id===seed.id),existing=existingIndex>=0?clean[existingIndex]:{};
     const merged={...existing,...Object.fromEntries(publishFields.filter(field=>seed[field]!==undefined).map(field=>[field,seed[field]]))};
+    if(!seed.affiliate)for(const field of ['affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','productImage'])delete merged[field];
     const issues=publicationIssues(merged);
     const next=issues.length?{...merged,status:'draft',draftNotes:`Não publicado: ${issues.join('; ')}.`}:{...merged,status:'published'};
     if(!issues.length)delete next.draftNotes;
     if(existingIndex>=0)clean[existingIndex]=next;else clean.push(next);
     needsSave=true;
    }
-   localStorage.setItem('bitsplease_publish_daily_20261201_v1','1');
+   localStorage.setItem('bitsplease_publish_daily_20261201_v2','1');
    needsSave=true;
   }
   const ids=new Set(clean.map(p=>p.id));
