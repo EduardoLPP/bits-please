@@ -9,7 +9,7 @@ import { applyPublicationMedia } from './editorial/publicationMedia.js';
 import { applyAffiliateCatalog } from './editorial/affiliateCatalog.js';
 import { retiredEditorialPostIds } from './editorial/curation.js';
 import { labelResearchReview } from './editorial/reviewMethod.js';
-import { applyReviewedPublicationApprovals, reviewedPublicationIds } from './editorial/publicationApprovals.js';
+import { applyReviewedPublicationApprovals, noProductPublicationIds, reviewedPublicationIds } from './editorial/publicationApprovals.js';
 import { preparePublicationStatus as resolvePublicationStatus, publicationIssues } from './editorial/publicationStatus.js';
 import AdminDashboard from './AdminDashboard.jsx';
 import AmazonOffer from './AmazonOffer.jsx';
@@ -527,6 +527,22 @@ function readPosts(){
     needsSave=true;
    }
    localStorage.setItem('bitsplease_publish_reviewed_news_20261201_v1','1');
+   needsSave=true;
+  }
+  if(!localStorage.getItem('bitsplease_publish_no_product_news_20261201_v1')){
+   const publishFields=['title','category','section','tag','excerpt','body','status','public','date','publishedAt','updatedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','sources','relevanceDate','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals','relevanceUpdatedAt'];
+   for(const id of noProductPublicationIds){
+    const seed=seeds.get(id);
+    if(!seed||seed.productName||seed.affiliate)continue;
+    const existingIndex=clean.findIndex(post=>post.id===id),existing=existingIndex>=0?clean[existingIndex]:{};
+    const updated={...existing,...Object.fromEntries(publishFields.filter(field=>seed[field]!==undefined).map(field=>[field,seed[field]]))};
+    for(const field of ['affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','productImage','relatedOffers'])delete updated[field];
+    delete updated.draftNotes;
+    const published=preparePublicationStatus(updated);
+    if(existingIndex>=0)clean[existingIndex]=published;else clean.push(published);
+    needsSave=true;
+   }
+   localStorage.setItem('bitsplease_publish_no_product_news_20261201_v1','1');
    needsSave=true;
   }
   const ids=new Set(clean.map(p=>p.id));

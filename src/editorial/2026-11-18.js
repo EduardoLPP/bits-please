@@ -6,10 +6,11 @@ const source = (label, url) => ({ label, url });
 const amazonSearch = query => `https://www.amazon.com.br/s?k=${encodeURIComponent(query)}&tag=bitsplease-20`;
 const seoById = {
   'review-enshrouded-10-construcao-pesquisa': ['Enshrouded 1.0: review da construção e exploração | Bits, Please', 'Review de Enshrouded 1.0 baseada em pesquisa, sem teste próprio ou nota. Veja como terreno modificável e ferramentas de criação se conectam à exploração.'],
-  'game-pass-novembro-wave-2-planos-saidas': ['Game Pass: segunda leva de novembro | Bits, Please', 'Veja os jogos da segunda leva do Game Pass em novembro de 2026, as diferenças entre planos e as saídas previstas para o fim do mês.'],
+  'game-pass-novembro-wave-2-planos-saidas': ['Game Pass: Hela e Outlast chegam em 1º de dezembro | Bits, Please', 'Confira quais jogos do Game Pass chegam em 1º de dezembro, os planos indicados pela Xbox e as saídas do catálogo em novembro.'],
+  'game-awards-2026-indicados-calendario': ['The Game Awards 2026: indicados e prazo da votação | Bits, Please', 'The Game Awards publicou os indicados de 2026. Veja até quando finalizar a votação e quando acontece a cerimônia.'],
   'mega-man-dual-override-cleanser-man-concurso': ['Mega Man: Cleanser Man é revelado | Bits, Please', 'Capcom apresenta Cleanser Man, Robot Master criado por fã para Mega Man: Dual Override. Veja o conceito e a janela prevista para 2027.'],
   'rivals-aether-ii-burnette-gratuita-dezembro': ['Rivals of Aether II: Burnette chega em dezembro | Bits, Please', 'Burnette será adicionada gratuitamente a Rivals of Aether II em 1º de dezembro, junto da nova temporada ranqueada e de um evento.'],
-  'dragon-ball-fighterz-balanceamento-anunciado-sem-data': ['Dragon Ball FighterZ terá novo balanceamento | Bits, Please', 'Teaser confirma uma atualização de balanceamento para Dragon Ball FighterZ, mas mudanças específicas e data do patch ainda não foram anunciadas.'],
+  'dragon-ball-fighterz-balanceamento-anunciado-sem-data': ['Dragon Ball FighterZ: teaser promete atualização de balanceamento | Bits, Please', 'O vídeo oficial de novembro anuncia uma nova atualização de equilíbrio, sem data nem lista de mudanças para Dragon Ball FighterZ.'],
   'netcode-warriors-ps5-pc-2027-rollback': ['Netcode Warriors no PS5 e PC em 2027 | Bits, Please', 'Netcode Warriors foi confirmado para PS5 e PC em 2027. Veja o que o estúdio informou sobre rollback, arenas e idiomas.'],
   'machine-party-consoles-26-novembro': ['Machine Party chega aos consoles em novembro | Bits, Please', 'Machine Party será lançado para PS5, Xbox Series e Switch em 26 de novembro, com minijogos para até quatro pessoas.'],
   'grammy-2027-cinco-trilhas-jogos-indicadas': ['Grammy 2027: trilhas de games indicadas | Bits, Please', 'Cinco trilhas de jogos concorrem ao Grammy 2027, incluindo 007 First Light e Marvel’s Wolverine. Confira a lista e a categoria.'],
@@ -95,7 +96,7 @@ Para quem já comprou o acesso antecipado no PC, a FAQ oficial confirma que não
     id: 'game-pass-novembro-wave-2-planos-saidas', visual: 'gamepass', tag: 'Game Pass · novembro · segunda leva',
     title: 'Game Pass detalha segunda leva de novembro; Hela e Outlast têm planos diferentes',
     excerpt: 'Calendário vai até dezembro e distingue novidades de entradas no Premium. Veja por que a lista exige conferir o plano.',
-    scores: [0, 0, 19, 14, 10], relevanceReason: 'Calendário oficial de 17/11 tem utilidade direta para assinantes e cobertura especializada localizada.',
+    scores: [0, 0, 19, 14, 10], relevanceReason: 'O calendário do Xbox Wire Brasil confirma os planos anunciados para as chegadas de Hela e The Outlast Trials em 1º/12.',
     alts: ['Rato aventureiro em floresta sueca junto de calendário, em ilustração de IA inspirada na proposta de Hela.', 'Biblioteca com três portões e chaves diferentes, caixas e caminhão representam planos e saída de jogos, em arte de IA.'],
     product: 'Assinatura Game Pass com plano, duração e região Brasil confirmados', query: 'site:amazon.com.br Xbox Game Pass Ultimate código Brasil',
     offer: {
@@ -103,16 +104,18 @@ Para quem já comprou o acesso antecipado no PC, a FAQ oficial confirma que não
       productPitch: 'Um Xbox Series X permite acessar jogos do catálogo Game Pass anunciados para console, com uma assinatura elegível. Catálogo, plano e disponibilidade variam por região; confira as condições do jogo e da assinatura antes de comprar.',
     },
     relatedOffers: [{ productName: 'The Outlast Trials — jogo da franquia Outlast', affiliate: amazonSearch('The Outlast Trials PS5 Xbox PC'), affiliateLinkType: 'search', productPitch: 'Jogo da franquia citada na matéria; confira plataforma e edição.' }],
-    body: `A segunda leva de novembro do Game Pass, anunciada no Xbox Wire em 17 de novembro, inclui jogos até 1º de dezembro. A informação mais útil não é a quantidade de nomes: é a distinção entre os planos e entre uma estreia e a ampliação de acesso a um jogo já disponível.
+    body: `Atualização em 1º de dezembro: o calendário regional do Xbox Wire Brasil confirma as chegadas de Hela e The Outlast Trials nesta data, com planos diferentes.
+
+A segunda leva de novembro do Game Pass, anunciada no Xbox Wire em 17 de novembro, inclui jogos até 1º de dezembro. A informação mais útil não é a quantidade de nomes: é a distinção entre os planos e entre uma estreia e a ampliação de acesso a um jogo já disponível.
 
 High on Life 2, Call of the Elder Gods e Roadside Research têm entrada no Premium marcada para 18 de novembro, somando-se ao acesso de Ultimate e PC Game Pass. Roadside Research continua identificado como Game Preview. A inclusão na assinatura não encerra esse estágio de desenvolvimento nem funciona como garantia de uma versão final.
 
-Para dezembro, a Microsoft lista The Outlast Trials no dia 1º para Ultimate, Premium e PC Game Pass. Hela: of Mice & Magic aparece na mesma data para Ultimate e PC Game Pass, como lançamento no serviço. O Premium não está indicado para Hela nesse anúncio. Antes de assinar por causa de um título, confira a linha específica dele, a plataforma e a região da conta.
+Para dezembro, o Xbox Wire em português lista The Outlast Trials no dia 1º para Ultimate, Premium e PC Game Pass. Hela: of Mice & Magic aparece na mesma data para Ultimate e PC Game Pass, como lançamento no serviço; o Premium não está indicado para Hela no anúncio. A página regional confirma as condições anunciadas para o Brasil, mas o catálogo pode mudar: confira o plano, a plataforma e a conta antes de assinar.
 
-O movimento também tem saídas. Aliens: Dark Descent, Banishers: Ghosts of New Eden e Moving Out 2 estão entre os títulos previstos para deixar o catálogo em 30 de novembro. Nosso recorte prioriza esses exemplos; a lista integral está na fonte oficial. Disponibilidade temporária significa que terminar uma campanha pode pedir planejamento, sobretudo se o leitor não pretende comprar o jogo depois.
+O movimento também teve saídas em 30 de novembro. Aliens: Dark Descent, Banishers: Ghosts of New Eden e Moving Out 2 estavam entre os títulos previstos para deixar o catálogo nessa data. Nosso recorte prioriza esses exemplos; a lista integral está na fonte oficial.
 
-O comunicado é um calendário, não uma verificação do catálogo brasileiro em tempo real. Não confirmamos horário local de liberação nem preços de assinatura nesta matéria. A recomendação prática é abrir a página do jogo na própria conta e conferir plano e dispositivo antes de pagar: uma mudança de categoria pode tornar desnecessária uma assinatura mais cara.`,
-    sources: [source('Xbox Wire — calendário e planos', 'https://news.xbox.com/en-us/2026/11/17/xbox-game-pass-november-2026-wave-2/'), source('XboxAchievements — cobertura localizada, leitura bloqueada por 403', 'https://www.xboxachievements.com/news/xbox-game-pass-november-2026-wave-two-hela-of-mice-and-magic/')],
+Antes de assinar por causa de um título, abra a página dele na conta e confira plano e dispositivo. A inclusão temporária no catálogo não garante acesso permanente depois de uma saída.`,
+    sources: [source('Xbox Wire — calendário original e planos', 'https://news.xbox.com/en-us/2026/11/17/xbox-game-pass-november-2026-wave-2/'), source('Xbox Wire Brasil — calendário regional de novembro e dezembro', 'https://news.xbox.com/pt-br/2026/11/17/xbox-game-pass-novembro-2026-wave-2/'), source('XboxAchievements — cobertura independente localizada', 'https://www.xboxachievements.com/news/xbox-game-pass-november-2026-wave-two-hela-of-mice-and-magic/')],
     draftNotes: 'Confirmar disponibilidade brasileira; cobertura independente integral não acessível nesta checagem.',
   }),
   draft({
@@ -166,7 +169,7 @@ A versão mencionada na cobertura é de PC via Steam. Para o leitor brasileiro, 
     id: 'dragon-ball-fighterz-balanceamento-anunciado-sem-data', visual: 'fighterz', tag: 'Dragon Ball FighterZ · balanceamento',
     title: 'Dragon Ball FighterZ terá novo balanceamento; mudanças e data seguem em aberto',
     excerpt: 'Teaser confirma continuidade do suporte, mas ainda não sustenta previsões sobre personagens ou combos.',
-    scores: [0, 0, 18, 11, 7], relevanceReason: 'Franquia ampla e anúncio coberto por imprensa especializada; vídeo primário não pôde ser lido integralmente.',
+    scores: [0, 0, 18, 11, 7], relevanceReason: 'Teaser oficial publicado em 15/11 confirma nova atualização, mas não apresenta data ou mudanças específicas.',
     alts: ['Dois lutadores originais de anime diante de uma balança de energia, em conceito de IA sobre equilíbrio competitivo.', 'Caderno de treino, comandos abstratos e cronômetro ilustram preparação para patch de luta, em arte de IA.'],
     product: 'Console PlayStation 5 compatível com Dragon Ball FighterZ', query: 'console PlayStation 5 Amazon Brasil',
     offer: {
@@ -177,13 +180,13 @@ A versão mencionada na cobertura é de PC via Steam. Para o leitor brasileiro, 
       { productName: 'Dragon Ball FighterZ', affiliate: amazonSearch('Dragon Ball FighterZ PS4 Nintendo Switch Xbox'), affiliateLinkType: 'search', productPitch: 'Busca pelo jogo desta matéria; confira plataforma, edição e disponibilidade.' },
       { productName: 'Dragon Ball Z: Kakarot', affiliate: amazonSearch('Dragon Ball Z Kakarot PlayStation Xbox Switch'), affiliateLinkType: 'search', productPitch: 'Outro jogo da franquia Dragon Ball; confira plataforma e edição.' },
     ],
-    body: `Bandai Namco e Arc System Works anunciaram uma nova atualização de balanceamento para Dragon Ball FighterZ. A informação foi registrada por Gematsu em 15 de novembro e retomada por PlayStation Universe no dia seguinte. Até o material consultado, não há data de lançamento nem uma lista de mudanças para examinar.
+    body: `A Bandai Namco publicou em 15 de novembro um teaser que anuncia uma nova atualização de balanceamento para Dragon Ball FighterZ. A descrição oficial diz que mais detalhes virão, mas não apresenta data de lançamento nem lista de mudanças. Gematsu registrou o anúncio no mesmo dia e PlayStation Universe publicou uma cobertura em 16 de novembro.
 
 Essa ausência limita o que podemos concluir. Um teaser de balanceamento confirma a intenção de alterar o jogo, mas não informa quais personagens ganharão ou perderão recursos. Também não permite prever que um combo conhecido vai deixar de funcionar ou que determinada equipe passará a dominar o competitivo.
 
 Para quem joga com frequência, o documento decisivo será a nota completa da atualização. É nela que precisam aparecer alterações de comandos, propriedades de golpes e sistemas, quando existirem. Sem isso, vídeos curtos mostram uma apresentação da novidade, não uma comparação verificável entre a versão atual e a seguinte.
 
-O jogo tem versões para PS5, Xbox Series, PS4, Xbox One, Switch e PC via Steam, conforme a relação de Gematsu. A existência dessas versões não confirma que o novo patch chegará no mesmo horário a todas. A página oficial da Bandai serve de referência para o produto, mas não foi usada aqui para preencher as lacunas do teaser com detalhes presumidos.
+O jogo tem versões para PS5, Xbox Series, PS4, Xbox One, Switch e PC via Steam, conforme a relação de Gematsu. A existência dessas versões não confirma que o novo patch chegará no mesmo horário a todas. O anúncio oficial consultado não fornece mais detalhes sobre a atualização.
 
 Nossa avaliação editorial é que vale acompanhar o anúncio sem reorganizar compras ou treinos por especulação. Quem pretende voltar deve conferir a versão instalada, o ambiente em que os amigos jogam e as notas quando forem publicadas. Não há teste próprio neste texto, nem promessa de melhora da conexão ou de equilíbrio definitivo: são questões que a atualização concreta terá de responder.`,
     sources: [source('Bandai Namco — página oficial do jogo', 'https://www.bandainamcoent.com/games/dragon-ball-fighterz'), source('Bandai Namco — teaser, acesso integral indisponível', 'https://www.youtube.com/watch?v=DyqwKbUaXH4'), source('Gematsu — anúncio sem data', 'https://www.gematsu.com/2026/11/dragon-ball-fighterz-balance-update-announced'), source('PlayStation Universe — cobertura', 'https://www.psu.com/news/dragon-ball-fighterz-to-receive-new-balance-patch-confirms-arc-system-works/')],

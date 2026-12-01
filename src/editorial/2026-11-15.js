@@ -104,7 +104,7 @@ O projeto é o retorno da franquia sob a Playground Games, em forma de reboot. A
 
 Há uma comparação útil com o material oficial da gamescom: o Xbox Wire publicou uma demonstração de dezoito minutos centrada em Bowerstone. O vídeo recente de Deepwood e a apresentação mais longa não são a mesma missão nem o mesmo recorte. Somar esses materiais ajuda a formular perguntas melhores, mas ainda não substitui uma análise do lançamento.
 
-Nossa leitura editorial é que a identidade de Fable dependerá da relação entre aventura, moradores e consequências, não só do aspecto de uma floresta. Para quem planeja jogar, vale acompanhar uma demonstração mais extensa e as condições da plataforma escolhida. Nenhum preço ou benefício de pré-venda na Amazon Brasil foi confirmado para esta matéria.`,
+Nossa leitura editorial é que a identidade de Fable dependerá da relação entre aventura, moradores e consequências, não só do aspecto de uma floresta. Para quem planeja jogar, vale acompanhar uma demonstração mais extensa e as condições da plataforma escolhida.`,
     sources: [source('Fable — página oficial brasileira', 'https://www.fablethegame.com/pt-BR'), source('PC Gamer — leitura do vídeo de 12/11', 'https://www.pcgamer.com/games/rpg/new-4-minute-fable-gameplay-trailer-shows-a-game-that-doesnt-look-much-like-fable/'), source('Xbox Wire — demonstração anterior de Bowerstone', 'https://news.xbox.com/en-us/2026/08/28/fable-watch-brand-new-quest-gameplay-from-gamescom-2026/amp/')],
     imageQuery: 'Fable 2026 quest screenshot', imageSources: ['https://www.fablethegame.com/pt-BR', rules], imageNotes: 'Resultados incluem capturas de janeiro com data antiga de lançamento. Não servem como prova de Deepwood. Licença comercial específica não confirmada.',
     product: 'Fable na plataforma exata da oferta', affiliateQuery: 'site.amazon.com.br Fable jogo 2027',
@@ -147,19 +147,17 @@ Para quem se afastou por causa da pressão do PvP, a semana aberta é a oportuni
   }),
   draft({
     id: 'game-awards-2026-indicados-calendario', section: 'CULTURA POP', tag: 'The Game Awards · calendário',
-    title: 'The Game Awards: anúncio dos indicados está previsto para 17 de novembro',
-    excerpt: 'A revelação dos candidatos antecede a cerimônia de 10/12. Elegibilidade não significa indicação confirmada.',
-    scores: [0, 0, 20, 12, 8], reason: 'Site oficial confirma cerimônia e janela dos indicados; Nintendo Life confirma 17/11. Nenhuma lista final ou publicação nova de hoje foi validada.',
-    body: `O anúncio dos indicados ao The Game Awards 2026 está previsto para 17 de novembro, segundo a cobertura de Nintendo Life. A cerimônia principal será em 10 de dezembro, no Peacock Theater, em Los Angeles, como informa o site oficial. São dois momentos diferentes: primeiro se conhece a seleção; depois, os vencedores.
+    title: 'The Game Awards 2026 divulga indicados; votação termina em 9 de dezembro',
+    excerpt: 'A lista oficial já está disponível. O prazo para finalizar a cédula é 9/12, às 23h no horário de Brasília; a cerimônia será no dia seguinte.',
+    scores: [0, 0, 20, 12, 8], reason: 'A página oficial dos indicados e da votação está disponível; a cerimônia acontece em 10/12.',
+    body: `Atualização em 1º de dezembro: a organização do The Game Awards 2026 já publicou a lista de indicados e abriu a votação. O site oficial pede que as cédulas salvas sejam finalizadas até 9 de dezembro, às 23h no horário de Brasília (9 p.m. ET). A cerimônia principal está marcada para 10 de dezembro, no Peacock Theater, em Los Angeles.
 
-A página oficial consultada ainda apresenta os indicados como uma divulgação de meados de novembro. Por isso, esta matéria não antecipa candidatos nem transforma previsões de jornalistas em resultado. Até a revelação, uma montagem com capas de jogos continua sendo uma projeção, mesmo que pareça um cartaz oficial.
+Indicação e vitória são etapas diferentes. A lista reúne os jogos selecionados por categoria; o resultado será anunciado durante a cerimônia. O voto do público também não deve ser confundido com uma medição de vendas ou popularidade geral da indústria.
 
-Outra distinção útil é entre elegibilidade e indicação. Um jogo cumprir o prazo de lançamento permite que seja considerado nas condições do prêmio; não significa que já conquistou uma vaga. A notícia de Nintendo Life discute justamente a proximidade de lançamentos importantes com o período de seleção. O leitor deve buscar a lista publicada pela organização antes de iniciar qualquer votação.
+Para acompanhar a votação, confira as categorias e regras na página oficial. O prazo exibido no site é a referência para finalizar uma cédula salva; evite usar conversões de horário copiadas de publicações antigas.
 
-Para acompanhar do Brasil, o caminho mais confiável é abrir a transmissão indicada no domínio oficial e verificar o horário no anúncio atualizado. Não reproduzimos uma conversão de horário a partir de posts que divergem sobre o fuso. Essa checagem evita confundir a programação dos indicados com a do evento de dezembro.
-
-Nossa avaliação editorial é que a seleção será mais interessante quando lida por categoria e pelos critérios de cada prêmio. Uma ausência não prova fracasso comercial, assim como uma indicação não substitui uma review. Não usamos tráfego presumido, apostas ou votação informal como dado de popularidade. Também não há produto obrigatório para assistir: qualquer recomendação de acessório precisaria justificar uma necessidade concreta do leitor.`,
-    sources: [source('The Game Awards — cerimônia e janela dos indicados', 'https://thegameawards.com/'), source('Nintendo Life — anúncio previsto para 17/11', 'https://www.nintendolife.com/news/2026/11/the-game-awards-2026-nominees-to-be-announced-next-week-zelda-and-gta-6-eligible')],
+Uma indicação não substitui uma review, assim como uma ausência não prova fracasso comercial. Esta matéria não atribui notas nem recomenda produtos ligados à premiação.`,
+    sources: [source('The Game Awards — indicados e votação oficial', 'https://thegameawards.com/nominees'), source('The Game Awards — cerimônia', 'https://thegameawards.com/'), source('Nintendo Life — previsão do anúncio, publicada em novembro', 'https://www.nintendolife.com/news/2026/11/the-game-awards-2026-nominees-to-be-announced-next-week-zelda-and-gta-6-eligible')],
     imageQuery: 'The Game Awards 2026 event', imageSources: ['https://thegameawards.com/'], imageNotes: 'Busca trouxe cartazes de 2024/2025 e outro prêmio, Gayming Awards. Rejeitados por evento/ano incorretos; nenhum par autorizado de 2026 confirmado.',
     product: 'Acessório para acompanhar transmissão somente se houver utilidade concreta', affiliateQuery: 'site.amazon.com.br The Game Awards headset', draftNotes: 'Encaixe de produto ainda não demonstrado; não inserir headset genérico só para cumprir requisito.',
   }),

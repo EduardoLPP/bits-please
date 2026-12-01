@@ -111,7 +111,7 @@ O calendário norte-americano vai de 16 de novembro de 2026, à meia-noite PST, 
 
 Há ainda um produto separado, Tales of Adventure: Winter’s Prelude, para avançar trechos da história. Ele não é o benefício gratuito de login. A Square Enix informa exigências próprias, incluindo conclusão de Endwalker; comprar esse item sem conferir personagem, expansão registrada e nível pode frustrar o objetivo do retorno.
 
-Nossa leitura é que a campanha serve melhor a quem já sabe quando poderá jogar. Recuperar acesso à conta e atualizar o cliente antes de organizar sessões evita desperdiçar parte da janela. Não testamos o processo de reativação e não confirmamos oferta Amazon Brasil de tempo de jogo ou expansão compatível com cada região.`,
+Nossa leitura é que a campanha serve melhor a quem já sabe quando poderá jogar. Recuperar acesso à conta e atualizar o cliente antes de organizar sessões evita desperdiçar parte da janela. Não testamos o processo de reativação; confira a elegibilidade na conta de serviço antes de começar.`,
     sources: [source('Square Enix — elegibilidade e calendário PST', 'https://na.finalfantasyxiv.com/evercoldcampaign/'), source('Warp Pipes — contador de tempo e contexto da campanha', 'https://warppipes.com/en/articles/video-game-news-digest-2026-11-17')],
     imageQuery: 'Final Fantasy XIV Road Evercold free login', imageNotes: 'Resultados misturam campanhas antigas de 96 horas e artes de Evercold. Não usar banner de fevereiro/maio para benefício de novembro. Par com licença comercial não confirmado.',
     product: 'Expansão ou tempo de jogo FFXIV compatível com região da conta', affiliateQuery: 'site.amazon.com.br Final Fantasy XIV Dawntrail',
