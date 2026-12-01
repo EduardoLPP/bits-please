@@ -72,18 +72,20 @@ async function getAnalytics(token, propertyId, window, selectedDay = '') {
   const period = { dateRanges: [window] };
   const articlePeriod = selectedDay ? { dateRanges: [{ startDate: selectedDay, endDate: selectedDay }] } : period;
   const metrics = [{ name: 'sessions' }, { name: 'screenPageViews' }, { name: 'totalUsers' }, { name: 'engagedSessions' }, { name: 'engagementRate' }];
-  const [overallReport, organicReport, dailyReport, articleReport] = await Promise.all([
+  const [overallReport, organicReport, dailyReport, articleReport, channelReport] = await Promise.all([
     googlePost(base, token, { ...period, metrics }),
     googlePost(base, token, { ...period, dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics, dimensionFilter: { filter: { fieldName: 'sessionDefaultChannelGroup', stringFilter: { matchType: 'EXACT', value: 'Organic Search' } } } }),
     googlePost(base, token, { ...period, dimensions: [{ name: 'date' }], metrics: [{ name: 'sessions' }], dimensionFilter: { filter: { fieldName: 'sessionDefaultChannelGroup', stringFilter: { matchType: 'EXACT', value: 'Organic Search' } } }, orderBys: [{ dimension: { dimensionName: 'date' } }] }),
-    googlePost(base, token, { ...articlePeriod, dimensions: [{ name: 'pagePath' }, { name: 'pageTitle' }], metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'activeUsers' }], dimensionFilter: { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: '/artigo/' } } }, orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 10 })
+    googlePost(base, token, { ...articlePeriod, dimensions: [{ name: 'pagePath' }, { name: 'pageTitle' }], metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'activeUsers' }], dimensionFilter: { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: '/artigo/' } } }, orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 10 }),
+    googlePost(base, token, { ...period, dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics, orderBys: [{ metric: { metricName: 'sessions' }, desc: true }], limit: 10 })
   ]);
   return {
     status: 'connected',
     summary: gaMetrics(overallReport),
     organic: gaMetrics(organicReport),
     daily: (dailyReport.rows || []).map(row => ({ date: row.dimensionValues[0].value, sessions: Number(row.metricValues[0].value) })),
-    topArticles: (articleReport.rows || []).map(row => ({ path: row.dimensionValues[0].value, title: row.dimensionValues[1].value, views: Number(row.metricValues[0].value), sessions: Number(row.metricValues[1].value), users: Number(row.metricValues[2].value) }))
+    topArticles: (articleReport.rows || []).map(row => ({ path: row.dimensionValues[0].value, title: row.dimensionValues[1].value, views: Number(row.metricValues[0].value), sessions: Number(row.metricValues[1].value), users: Number(row.metricValues[2].value) })),
+    channels: (channelReport.rows || []).map(row => ({ channel: row.dimensionValues[0].value, sessions: Number(row.metricValues[0].value), views: Number(row.metricValues[1].value), users: Number(row.metricValues[2].value), engagedSessions: Number(row.metricValues[3].value), engagementRate: Number(row.metricValues[4].value) }))
   };
 }
 
@@ -93,7 +95,7 @@ async function getSearchConsole(token, siteUrl, window) {
   const [dailyReport, pageReport, queryReport, totalsReport] = await Promise.all([
     query({ dimensions: ['date'], rowLimit: 1000 }),
     query({ dimensions: ['page'], rowLimit: 100 }),
-    query({ dimensions: ['query'], rowLimit: 20 }),
+    query({ dimensions: ['query'], rowLimit: 25000 }),
     query({})
   ]);
   const daily = (dailyReport.rows || []).map(row => ({ date: row.keys[0], clicks: row.clicks, impressions: row.impressions }));
@@ -107,7 +109,8 @@ async function getSearchConsole(token, siteUrl, window) {
     daily,
     topPages: pages.filter(row => new URL(row.path, 'https://bits-please.vercel.app').pathname.startsWith('/artigo/')).sort((a, b) => b.clicks - a.clicks).slice(0, 10),
     opportunities: pages.filter(row => row.impressions >= 10 && row.position <= 20 && row.ctr < 0.04).sort((a, b) => b.impressions - a.impressions).slice(0, 5),
-    topQueries: queries.sort((a, b) => b.clicks - a.clicks).slice(0, 10)
+    topQueries: [...queries].sort((a, b) => b.clicks - a.clicks).slice(0, 10),
+    queryOpportunities: queries.filter(row => row.impressions >= 10 && row.position <= 20 && row.ctr < 0.04).sort((a, b) => b.impressions - a.impressions).slice(0, 8)
   };
 }
 
