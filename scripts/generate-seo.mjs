@@ -6,14 +6,16 @@ import { applyPublicationMedia } from '../src/editorial/publicationMedia.js';
 import { applyAffiliateCatalog } from '../src/editorial/affiliateCatalog.js';
 import { retiredEditorialPostIds } from '../src/editorial/curation.js';
 import { labelResearchReview } from '../src/editorial/reviewMethod.js';
+import { applyReviewedPublicationApprovals } from '../src/editorial/publicationApprovals.js';
+import { preparePublicationStatus } from '../src/editorial/publicationStatus.js';
 
 const siteUrl = (process.env.SITE_URL || 'https://bits-please.vercel.app').replace(/\/$/, '');
 const distDir = resolve('dist');
 const template = await readFile(resolve(distDir, 'index.html'), 'utf8');
 const legacyPostIds = new Set(initialPosts.map(post => post.id));
-const allPosts = applyAffiliateCatalog(applyPublicationMedia([...editorialUpdates, ...initialPosts]))
+const allPosts = applyReviewedPublicationApprovals(applyAffiliateCatalog(applyPublicationMedia([...editorialUpdates, ...initialPosts])))
   .filter(post => !retiredEditorialPostIds.has(post.id))
-  .map(post => labelResearchReview(legacyPostIds.has(post.id) ? { ...post, status: 'published' } : post));
+  .map(post => preparePublicationStatus(labelResearchReview(post), legacyPostIds));
 const categories = [
   ['noticias', 'NOTÍCIAS', 'Notícias de games, consoles e PC gamer: lançamentos, atualizações e bastidores.'],
   ['reviews', 'REVIEWS', 'Reviews e sínteses de avaliações independentes, com a metodologia indicada em cada matéria.'],

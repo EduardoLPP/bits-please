@@ -9,11 +9,14 @@ import { applyPublicationMedia } from './editorial/publicationMedia.js';
 import { applyAffiliateCatalog } from './editorial/affiliateCatalog.js';
 import { retiredEditorialPostIds } from './editorial/curation.js';
 import { labelResearchReview } from './editorial/reviewMethod.js';
+import { applyReviewedPublicationApprovals, reviewedPublicationIds } from './editorial/publicationApprovals.js';
+import { preparePublicationStatus as resolvePublicationStatus, publicationIssues } from './editorial/publicationStatus.js';
 import AdminDashboard from './AdminDashboard.jsx';
 import AmazonOffer from './AmazonOffer.jsx';
 import { completeGeneratedMedia20261117 } from './editorial/generatedMedia20261117.js';
-const allEditorialPosts=applyAffiliateCatalog(applyPublicationMedia([...editorialUpdates,...initialPosts])).filter(post=>!retiredEditorialPostIds.has(post.id)).map(labelResearchReview);
+const allEditorialPosts=applyReviewedPublicationApprovals(applyAffiliateCatalog(applyPublicationMedia([...editorialUpdates,...initialPosts])).filter(post=>!retiredEditorialPostIds.has(post.id))).map(labelResearchReview);
 const legacyPostIds=new Set(initialPosts.map(post=>post.id));
+function preparePublicationStatus(post){return resolvePublicationStatus(post,legacyPostIds)}
 const editorialTimeZone='America/Sao_Paulo';
 function saoPauloDate(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:editorialTimeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=type=>parts.find(part=>part.type===type)?.value;return `${get('year')}-${get('month')}-${get('day')}`}
 function publishedDay(post){const raw=post.publishedAt||post.date||'';if(/^\d{4}-\d{2}-\d{2}/.test(raw))return raw.slice(0,10);const match=raw.match(/(\d{1,2})\s+([a-záéíóúç]+)\s+(\d{4})/i);if(!match)return null;const months={jan:'01',fev:'02',mar:'03',abr:'04',mai:'05',jun:'06',jul:'07',ago:'08',set:'09',out:'10',nov:'11',dez:'12'};const month=months[match[2].slice(0,3).toLowerCase()];return month?`${match[3]}-${month}-${match[1].padStart(2,'0')}`:null}
@@ -38,10 +41,6 @@ function featuredIdsForDay(posts,selection,today=saoPauloDate()){
  if(selection?.mode==='daily-random')return selection.date===today&&ids.length?ids:dailyRandomFeaturedIds(posts,today);
  return topStoriesForDay(posts,today).map(post=>post.id);
 }
-function hasDirectPublicationApproval(post){const approval=post.publicationApproval,authorized=approval?.explicitUserAuthorization===true||(approval?.imageRightsUnverified===true&&approval?.affiliateOfferUnverified===true);return approval?.mode==='direct-user-publication'&&authorized&&approval.coverImage===post.image&&approval.bodyImage===post.inlineImage?.image}
-function hasDirectNoAffiliatePublicationAuthorization(post){const approval=post.publicationApproval;return approval?.mode==='direct-user-publication'&&approval?.explicitUserAuthorization===true&&approval?.allowWithoutAffiliate===true}
-function publicationIssues(post){const issues=[],approved=hasDirectPublicationApproval(post),directNoAffiliate=hasDirectNoAffiliatePublicationAuthorization(post);if(!directNoAffiliate&&(!/^https:\/\/www\.amazon\.com\.br\//.test(post.affiliate||'')||!/[?&]tag=bitsplease-20(?:&|$)/.test(post.affiliate||'')))issues.push('link de compra Amazon com a tag do portal');if(!post.image||!post.imageAlt||!post.imageSource||(!approved&&(!post.imageSourceUrl||!post.imageLicense||!post.imageLicenseUrl)))issues.push('capa relacionada com crédito e licença confirmados');if(!post.inlineImage?.image||!post.inlineImage?.alt||!post.inlineImage?.credit||(!approved&&(!post.inlineImage?.sourceUrl||!post.inlineImage?.license||!post.inlineImage?.licenseUrl)))issues.push('segunda imagem relacionada com crédito e licença confirmados');if(!approved&&(post.additionalImages||[]).some(image=>!image?.image||!image?.alt||!image?.credit||!image?.sourceUrl||!image?.license||!image?.licenseUrl))issues.push('crédito e licença confirmados para todas as imagens adicionais');if(!directNoAffiliate&&!post.productName)issues.push('nome do produto exato para o botão de compra');return issues}
-function preparePublicationStatus(post){if(legacyPostIds.has(post.id)){const {draftNotes,...legacy}=post;return {...legacy,status:'published'}}const issues=publicationIssues(post);if(issues.length)return {...post,status:'draft',draftNotes:post.draftNotes||`Falta: ${issues.join('; ')}.`};if(hasDirectPublicationApproval(post)){const {draftNotes,...approved}=post;return {...approved,status:'published'}}return {...post,status:post.status||'published'}}
 function readPosts(){
  try{
   const saved=JSON.parse(localStorage.getItem('orbita_posts'));
@@ -512,6 +511,22 @@ function readPosts(){
     needsSave=true;
    }
    localStorage.setItem('bitsplease_publish_daily_20261201_v2','1');
+   needsSave=true;
+  }
+  if(!localStorage.getItem('bitsplease_publish_reviewed_news_20261201_v1')){
+   const publishFields=['title','category','section','tag','excerpt','body','status','public','date','publishedAt','updatedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','sources','relevanceDate','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals','relevanceUpdatedAt'];
+   for(const id of reviewedPublicationIds){
+    const seed=seeds.get(id);
+    if(!seed)continue;
+    const existingIndex=clean.findIndex(post=>post.id===id),existing=existingIndex>=0?clean[existingIndex]:{};
+    const updated={...existing,...Object.fromEntries(publishFields.filter(field=>seed[field]!==undefined).map(field=>[field,seed[field]]))};
+    for(const field of ['affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','productImage','relatedOffers'])delete updated[field];
+    delete updated.draftNotes;
+    const published=preparePublicationStatus(updated);
+    if(existingIndex>=0)clean[existingIndex]=published;else clean.push(published);
+    needsSave=true;
+   }
+   localStorage.setItem('bitsplease_publish_reviewed_news_20261201_v1','1');
    needsSave=true;
   }
   const ids=new Set(clean.map(p=>p.id));

@@ -259,10 +259,10 @@ function hasAffiliateIntent(post) {
   return post.section === 'REVIEWS' || post.category === 'REVIEWS' || affiliateIntentIds.has(post.id);
 }
 
-function removeAffiliateCallout(body = '') {
+export function removeAffiliateCallout(body = '') {
   const paragraphs = String(body).trim().split(/\n\s*\n/);
   const finalParagraph = paragraphs.at(-1) || '';
-  const isPurchaseCallout = /(?:bot[aã]o(?: abaixo| de compra)|busca abaixo|p[aá]gina da Amazon abaixo|Amazon abaixo|edi[cç][aã]o abaixo|oferta indicada)/i.test(finalParagraph);
+  const isPurchaseCallout = /(?:bot[aã]o(?: abaixo| de compra)|busca abaixo|p[aá]gina da Amazon abaixo|Amazon abaixo|edi[cç][aã]o abaixo|oferta indicada|(?:chamada|link|cta) abaixo)/i.test(finalParagraph);
   if (isPurchaseCallout) paragraphs.pop();
   return paragraphs.join('\n\n');
 }
