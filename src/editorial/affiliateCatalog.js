@@ -253,6 +253,16 @@ const affiliateIntentIds = new Set([
   'pc-gamer-equilibrar-cpu-gpu',
   'pc-portatil-escolher-sistema',
   'gta-vi-ps5-pre-vendas',
+  'barotrauma-home-harbor-lancamento-20261202',
+  'blind-descent-early-access-guia-20261202',
+  'apple-crumble-lancamento-guia-20261202',
+  'zenless-zone-zero-34-lancamento-20261202',
+  'tft-set-19-prismatic-tour-guia-20261202',
+  'subnautica2-tar-trek-o-que-muda-20261202',
+  'review-hades-ii-pesquisa-20261202',
+  'guia-steam-early-access-avaliar-compra-20261202',
+  'path-of-exile-2-10-dezembro-1-0-guia-20261202',
+  'review-barotrauma-pesquisa-20261202',
 ]);
 
 function hasAffiliateIntent(post) {
@@ -280,8 +290,10 @@ export function applyAffiliateCatalog(posts) {
       affiliateResearch: post.affiliateResearch,
     } : null;
     const offer = eligible ? affiliateCatalog[post.id] || sourceOffer : null;
+    const userAuthorizedUnverifiedSearch = post.publicationApproval?.explicitUserAuthorization === true
+      && post.affiliateResearch?.status === 'user-authorized-unverified';
     const sources = offer
-      ? [...(post.sources || []).filter(entry => !/Amazon(?: Brasil|\.com\.br)/i.test(entry.label || '')), source('Amazon Brasil — produto recomendado', offer.affiliate)]
+      ? [...(post.sources || []).filter(entry => !/Amazon(?: Brasil|\.com\.br)/i.test(entry.label || '')), source(userAuthorizedUnverifiedSearch ? 'Amazon Brasil — busca etiquetada; resultados não verificados' : 'Amazon Brasil — produto recomendado', offer.affiliate)]
       : hadAffiliateOffer
         ? (post.sources || []).filter(entry => !/Amazon(?: Brasil|\.com\.br)/i.test(entry.label || ''))
         : post.sources;
@@ -308,15 +320,17 @@ export function applyAffiliateCatalog(posts) {
     const next = {
       ...nextPost,
       ...(offer || {}),
-      ...(offer ? { affiliateResearch: {
-        ...(post.affiliateResearch || {}),
-        tag: affiliateTag,
-        status: offer.affiliateLinkType === 'search' ? 'tagged-amazon-search' : 'amazon-brazil-product-link',
-        checkedAt: post.relevanceDate === '2026-11-17' ? '2026-11-17' : '2026-11-16',
-        notes: offer.affiliateLinkType === 'search'
-          ? 'Busca Amazon Brasil com tag do portal; resultados, edição, preço e estoque precisam ser confirmados na página da loja. Foto do produto é opcional.'
-          : 'Link direto Amazon Brasil conferido para o produto e a plataforma indicados. Preço e disponibilidade podem mudar; foto do produto é opcional.',
-      } } : {}),
+      ...(offer ? { affiliateResearch: userAuthorizedUnverifiedSearch
+        ? { ...post.affiliateResearch, tag: affiliateTag }
+        : {
+          ...(post.affiliateResearch || {}),
+          tag: affiliateTag,
+          status: offer.affiliateLinkType === 'search' ? 'tagged-amazon-search' : 'amazon-brazil-product-link',
+          checkedAt: post.relevanceDate === '2026-11-17' ? '2026-11-17' : '2026-11-16',
+          notes: offer.affiliateLinkType === 'search'
+            ? 'Busca Amazon Brasil com tag do portal; resultados, edição, preço e estoque precisam ser confirmados na página da loja. Foto do produto é opcional.'
+            : 'Link direto Amazon Brasil conferido para o produto e a plataforma indicados. Preço e disponibilidade podem mudar; foto do produto é opcional.',
+        } } : {}),
       ...(sources ? { sources } : {}),
       ...(approval ? { publicationApproval: approval } : {}),
     };

@@ -145,11 +145,12 @@ export const dailyPosts20261202 = data.map((p,index) => {
   return {
     id:p.id,category:'GAMES',section:p.section||'NOTÍCIAS',tag:p.title.split(':')[0],title:p.title,excerpt:p.excerpt,
     date:'2 dez 2026',publishedAt:today,read:'5 min',image:cover,imageAlt:image(cover,p.art[0]).alt,imageSource:'Codex — arte vetorial conceitual original, 2/12/2026',imageSourceUrl:imageTerms,imageLicense:'Saída gerada; uso sujeito aos Termos de Uso da OpenAI e à lei aplicável',imageLicenseUrl:imageTerms,inlineImage:image(inline,p.art[1]),
-    body:p.body,status:'draft',affiliate,affiliateLinkType:'search',productName:p.product,productPitch:`Busca Amazon pertinente preparada; destino e resultados não puderam ser conferidos nesta execução. Não considere preço ou estoque confirmados.`,
-    affiliateResearch:{checkedAt,source:'Amazon Brasil',tag,status:'unverified-access-blocked',notes:`Tentativa de abrir a busca etiquetada por “${p.query}” falhou porque a Amazon não estava acessível. Link mantido em rascunho; não afirmar oferta, preço ou estoque.`},
-    sources:[...p.sources.map(([label,url])=>({label,url})),{label:'Amazon Brasil — busca pendente de validação',url:affiliate},{label:'OpenAI — Termos de Uso da saída gerada por IA',url:imageTerms}],
+    body:p.body,status:'published',public:true,affiliate,affiliateLinkType:'search',productName:p.product,productPitch:`Esta busca da Amazon Brasil foi preparada para o produto relacionado, mas os resultados não puderam ser verificados nesta publicação. Confira se o item e a plataforma correspondem; preço, vendedor e disponibilidade podem mudar.`,
+    publicationApproval:{mode:'direct-user-publication',explicitUserAuthorization:true,authorizationDate:today,authorizationBasis:'O usuário solicitou expressamente a publicação deste lote em 2/12/2026, após ser informado que os destinos e resultados das buscas Amazon não puderam ser validados.',coverImage:cover,bodyImage:inline},
+    affiliateResearch:{checkedAt,source:'Amazon Brasil',tag,status:'user-authorized-unverified',notes:`A busca etiquetada por “${p.query}” não pôde ser aberta nesta execução. O usuário autorizou a publicação após ser informado deste bloqueio; não afirmar oferta, preço, vendedor ou estoque.`},
+    sources:[...p.sources.map(([label,url])=>({label,url})),{label:'Amazon Brasil — busca etiquetada, resultados não verificados',url:affiliate},{label:'OpenAI — Termos de Uso da saída gerada por IA',url:imageTerms}],
     imageResearch:{checkedAt,query:p.title,status:'generated-contextual-original-svg',generator:'Codex',method:'Busca visual realizada; não foi confirmado par de imagens reais com licença comercial. Duas ilustrações vetoriais conceituais independentes foram criadas e identificadas como arte original, não como captura ou imagem oficial.',assets:[{file:cover,tool:'Codex SVG',prompt:p.art[0]},{file:inline,tool:'Codex SVG',prompt:p.art[1]}]},
     relevanceDate:today,relevanceUpdatedAt:checkedAt,relevanceScore:p.score,relevanceBreakdown:p.breakdown,relevanceReason:p.reason,relevanceSignals:signals,
-    editorialPendingNotes:'Rascunho: validar o destino e os resultados do CTA Amazon Brasil antes de publicar; revisão editorial e imagens preparadas.'
+    updatedAt:today
   };
 });
