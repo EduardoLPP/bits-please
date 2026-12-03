@@ -185,10 +185,61 @@ const drafts = [
   },
 ];
 
+const imageRoot = '/images/editorial/2026-12-03/';
+const imageTerms = 'https://openai.com/policies/terms-of-use/';
+const imageCredit = 'Bits, Please — ilustração conceitual gerada com OpenAI ImageGen em 3/12/2026';
+const imageDraftLicense = 'Ilustração conceitual gerada por IA; não é captura nem arte oficial. Rascunho: não substitui as imagens reais exigidas para publicação.';
+
+const visuals = {
+  'review-rayman-legends-retold-pesquisa-20261203': {
+    cover: ['rayman-cover.jpg', 'Silhueta de uma pequena aventureira original salta entre plataformas de pedra suspensas em uma floresta onírica.', 'Create a polished 16:9 editorial illustration for a Brazilian video-game review about a beloved 2D platformer reimagined with modern 3D visuals. Show a small whimsical limbless-looking adventurer silhouette (fully original, not resembling any known character) leaping across floating stone platforms in a dreamlike forest, with a restrained palette of leaf green, warm gold, and violet. Clear large shapes, readable focal point, playful but adult editorial art direction, moderate detail, no text, no logo, no UI, no screenshot, no recognizable copyrighted characters. This is a conceptual AI illustration, not official game art.'],
+    inline: ['rayman-inline.jpg', 'Silhuetas originais correm por plataformas rítmicas sob grandes sinos em um cenário azul e coral.', 'Create a 16:9 editorial illustration for the body of a Brazilian review about a classic side-scrolling platformer revisited. Show a row of suspended bronze bells, drum-like stone platforms and floating musical notes represented only as abstract shapes, while tiny original fantasy silhouettes sprint across a night-blue landscape. The image should evoke rhythm-based platforming and co-op coordination, using deep cobalt, coral and amber. Different composition from a forest adventure cover. No text, no logos, no UI, no recognizable copyrighted characters, not a screenshot. Conceptual AI illustration.'],
+  },
+  'review-dawn-of-war-iv-pesquisa-20261203': {
+    cover: ['dawn-of-war-cover.jpg', 'Pelotões de soldados futuristas atravessam as ruínas industriais de um planeta sob um céu em chamas.', 'Create a 16:9 editorial cover illustration for an RTS review about a new grim science-fiction battlefield strategy game. High oblique view of a ruined industrial planet: several small original armored squads maneuver between a central command structure and glowing resource nodes, red-orange fire at the horizon, cold steel-blue shadows. Strong readable silhouettes and disciplined composition, cinematic but not photorealistic. No franchise symbols, no logos, no UI, no text, no known characters, not a screenshot. Conceptual AI illustration.'],
+    inline: ['dawn-of-war-inline.jpg', 'Quatro forças futuristas com armaduras pesadas avançam por um campo de batalha industrial rumo a uma fortaleza sob naves orbitais.', 'Wide cinematic editorial concept illustration, 16:9. A brutalist science-fiction warzone on a distant industrial planet, seen from a slightly elevated tactical viewpoint. Four clearly distinct original armored infantry forces advance along separate lanes toward a massive fortified command bastion; heavy gothic sci-fi architecture, ruined manufactorum, smoke, ash, red warning lights, distant orbital ships and industrial cranes. The soldiers wear bulky futuristic powered armor and carry energy weapons, unmistakably far-future military science fiction, not medieval fantasy. Dense battlefield atmosphere, readable strategic composition, dramatic but no gore. Completely original generic designs, no recognizable franchise characters, no logos, no lettering, no UI text.'],
+  },
+  'review-aeterna-lucis-pesquisa-20261203': {
+    cover: ['aeterna-lucis-cover.jpg', 'Viajante original com aparência de vitral contempla um labirinto vertical entre um amanhecer dourado e um vazio azul.', 'Create a 16:9 editorial cover illustration for a metroidvania review. An original luminous queen-like traveler made of stained-glass facets stands on a narrow ledge between a bright gold dawn and a deep indigo void, surveying a vast vertical labyrinth of arches and floating platforms. Elegant hand-drawn feel, large clean forms, restrained amber, violet and midnight-blue palette. No text, no logos, no recognizable characters, not a screenshot. Conceptual AI illustration.'],
+    inline: ['aeterna-lucis-inline.jpg', 'Seção lateral de uma catedral cavernosa mostra plataformas, passagens e uma pequena viajante diante de uma porta luminosa.', 'Create a 16:9 editorial body illustration for a metroidvania review. Show a side-view slice through a huge ruined cathedral cavern: narrow ledges, hidden passages, a luminous crystal gate, deep layered drops, small hostile silhouettes and one tiny original traveler preparing to leap. A dramatic path of warm light runs through the blue-violet space. Different composition from a stained-glass character cover. No map labels, text, UI, logos, or recognizable characters. Conceptual AI illustration.'],
+  },
+  'dragon-quest-monsters-withered-world-guia-20261203': {
+    cover: ['dragon-quest-monsters-cover.jpg', 'Dois jovens aventureiros encontram uma pequena criatura amistosa em uma floresta fantástica de tons quentes.', 'Create a 16:9 editorial cover illustration for a guide to a monster-collecting turn-based RPG. Two young adventurers in original travel clothes stand in a sunlit, dry fantasy woodland and meet a small friendly creature with soft ears, rounded body and bright eyes; several strange but charming creatures wait in the distance. Warm sand, sage green and turquoise, storybook world, no resemblance to existing franchise characters. No text, logos, UI, or screenshot. Conceptual AI illustration.'],
+    inline: ['dragon-quest-monsters-inline.jpg', 'Criaturas fantásticas originais se reúnem ao redor de um círculo alquímico enquanto uma nova silhueta surge no centro.', 'Create a 16:9 editorial body illustration for an article about monster synthesis and party building in a turn-based RPG. A circle of four original fantasy creatures is arranged around a glowing alchemical ring made from leaves, star-shaped stones and amber light; a new silhouette forms at the center while two creatures look on. Clear visual metaphor for combining monsters, richly colored but uncluttered. No text, UI, logos, known characters, or screenshot. Conceptual AI illustration.'],
+  },
+  'xenoblade-chronicles-3-switch-2-edition-guia-20261203': {
+    cover: ['xenoblade-cover.jpg', 'Três viajantes originais contemplam uma vasta paisagem alienígena com pontes suspensas e ruínas ao amanhecer.', 'Create a 16:9 editorial cover image for a Nintendo Switch 2 edition upgrade guide about a large story-driven RPG. Show three original heroic travelers seen from behind on a high ridge, overlooking a vast alien landscape with a sweeping ocean, floating land bridges and distant mechanical ruins at dawn. Epic, quiet, colorful, blue-green and warm gold. No console, logo, text, UI, or recognizable characters. Conceptual AI illustration.'],
+    inline: ['xenoblade-inline.jpg', 'Grupo de aventureiros originais protege um farol em uma arena enquanto ondas de inimigos mecânicos se aproximam.', 'Create a 16:9 editorial body illustration for a guide to a Switch 2 edition of a story RPG. In a compact defensive arena, a diverse party of original adventurers protects a glowing beacon from several waves of abstract mechanical enemies; show the arena geometry and strategic wave structure clearly, with a fast-moving new ally at the front. Bright azure, green and gold accents, no game HUD, no logos, no text, no recognizable characters. Conceptual AI illustration.'],
+  },
+  'thief-dark-project-remastered-conteudo-20261203': {
+    cover: ['thief-cover.jpg', 'Ladrão encapuzado original observa ruelas medievais de um telhado, entre chuva, sombras e luz de tochas.', 'Create a 16:9 editorial cover illustration for a remaster guide about first-person stealth in a medieval city. A lone original hooded thief is a small silhouette on wet rooftops, watching a maze of timber-and-stone alleys where torchlight forms islands amid deep shadow. A distant cathedral and faint rain, muted bronze, navy and slate palette. Atmospheric but readable editorial art, no bow copied from an existing game, no logos, text, UI or screenshot. Conceptual AI illustration.'],
+    inline: ['thief-inline.jpg', 'Visão em primeira pessoa observa um guarda cruzar um corredor de pedra enquanto ondas sonoras desaparecem nas sombras.', 'Create a 16:9 editorial body image for a classic stealth-game remaster article. First-person viewpoint looking into a quiet stone corridor: foreground hand holds an unlit lantern low, a guard silhouette crosses the far end unaware, and subtle concentric sound ripples fade toward the shadows. Strong chiaroscuro, restrained brown and blue-black tones, no HUD, words, logos, or recognizable game assets. Conceptual AI illustration.'],
+  },
+  'cronos-lazarus-dlc-plataformas-20261203': {
+    cover: ['cronos-cover.jpg', 'Viajante temporal com armadura original está só em um corredor industrial retrofuturista iluminado por alertas vermelhos.', 'Create a 16:9 editorial cover for a science-fiction survival-horror expansion guide. An original armored time-traveler stands alone in a long industrial passage filled with red emergency lights and cold teal shadows; pipes and retrofuturist machinery converge toward a distant sealed door. Ominous, clean silhouette, restrained palette, cinematic editorial illustration. No gore, no logos, no text, no UI, no recognizable characters. Conceptual AI illustration.'],
+    inline: ['cronos-inline.jpg', 'Em uma estação subterrânea em ruínas, um viajante enfrenta uma criatura distante enquanto um eco luminoso distrai a perseguição.', 'Create a 16:9 editorial body illustration for a science-fiction horror DLC article. In a ruined underground station, an armored protagonist faces an indistinct pursuing creature at the far end while a decoy-shaped echo glows behind them; the space suggests a story prequel and more aggressive combat. Use steel grey, warning red and faint cyan, with a distinct composition from the corridor cover. No gore, text, UI, logos, or existing characters. Conceptual AI illustration.'],
+  },
+  'edge-of-memories-lancamento-guia-20261203': {
+    cover: ['edge-of-memories-cover.jpg', 'Espadachim original e companheiros observam um continente colorido marcado por cristais violetas.', 'Create a 16:9 editorial cover image for a new action-JRPG launch guide. An original young woman swordswoman and two companions stand on a coral-like cliff above a colorful continent scarred by luminous purple crystal growth, with a distant village and storm wall. Energetic anime-inspired editorial illustration, bright cyan, orange and violet, clear silhouettes, no text, logo, UI, or recognizable franchise characters. Conceptual AI illustration.'],
+    inline: ['edge-of-memories-inline.jpg', 'Heroína original encadeia um golpe de espada e magia com a ajuda de uma aliada em uma floresta ao vento.', 'Create a 16:9 editorial body image for an action-JRPG guide. Close-up dynamic composition of an original blade-wielding heroine chaining a sweeping strike with a companion\'s spell in a wind-bent forest; stylized energy arcs and a few corrupted crystal shards show real-time combo combat. Use a warm/cool contrast and different framing from the wide cover. No recognizable characters, logos, text, UI, or screenshot. Conceptual AI illustration.'],
+  },
+  'freestyle-football-2-xbox-lancamento-20261203': {
+    cover: ['freestyle-football-cover.jpg', 'Cinco atletas originais em uma quadra indoor criam linhas de passe em um jogo de futebol arcade.', 'Create a 16:9 editorial cover illustration about a 5v5 online arcade football game. Five original players in coordinated but unbranded uniforms move in a compact indoor pitch, one carrying the ball while teammates create passing lanes; visible empty space conveys team shape. Energetic teal, orange and cobalt, readable action, diverse adult athletes, no text, brand marks, UI or real athletes. Conceptual AI illustration.'],
+    inline: ['freestyle-football-inline.jpg', 'Vista tática de cima mostra dez jogadores originais e a bola passando por um triângulo de passes em uma quadra pequena.', 'Create a 16:9 editorial body illustration for a 5v5 arcade football article. Overhead tactical view of a small urban pitch with five original players per side represented as dynamic colorful silhouettes, the ball moving through a triangle of passes toward goal. Bright geometric markings, vivid green turf with cobalt and coral highlights. Distinct from a sideline cover image, no numbers, labels, logos, HUD, or identifiable players. Conceptual AI illustration.'],
+  },
+  'pc-gaming-show-most-wanted-horario-brasil-20261203': {
+    cover: ['pc-gaming-show-cover.jpg', 'Palco de transmissão visto da plateia, com holofotes azul-violeta e telas abstratas antes de um showcase.', 'Create a 16:9 editorial cover image for a guide to a PC games showcase livestream. A modern broadcast stage seen from the audience, large abstract screens showing shifting game-world silhouettes, blue-violet spotlights, camera rig in foreground, anticipation before the show. Editorial illustration, crisp composition, balanced magenta and midnight blue, no readable text, no logos or real people. Conceptual AI illustration.'],
+    inline: ['pc-gaming-show-inline.jpg', 'Mesa aconchegante com monitor de imagens abstratas de jogos, fones e caderno em branco diante do brilho da tela.', 'Create a 16:9 editorial body image for a PC games showcase viewing guide. A cozy desk with a monitor showing only abstract colorful game imagery, headphones and a notebook with blank pages; in the window reflection, faint theater lights suggest a live reveal. Warm practical lamp against cool screen light, clean uncluttered composition, no words, logos, UI text, or branded hardware. Conceptual AI illustration.'],
+  },
+};
+
 const amazonSearch = query => `https://www.amazon.com.br/s?k=${encodeURIComponent(query).replaceAll('%20', '+')}&tag=${tag}`;
 
 export const dailyPosts20261203 = drafts.map(post => {
   const affiliate = amazonSearch(post.query);
+  const visual = visuals[post.id];
+  const coverImage = `${imageRoot}${visual.cover[0]}`;
+  const inlineImage = `${imageRoot}${visual.inline[0]}`;
   const sources = [
     ...post.sources.map(([label, url]) => ({ label, url })),
     { label: 'Amazon Brasil — busca etiquetada preparada; resultados não validados', url: affiliate },
@@ -197,6 +248,10 @@ export const dailyPosts20261203 = drafts.map(post => {
     id: post.id, category: 'GAMES', section: post.section || 'NOTÍCIAS', tag: post.title.split(':')[0],
     title: post.title, excerpt: post.excerpt, body: post.body,
     date: '3 dez 2026', read: '6 min', status: 'draft', public: false,
+    image: coverImage, imageAlt: `Ilustração conceitual gerada por IA: ${visual.cover[1]}`,
+    imageSource: imageCredit, imageSourceUrl: imageTerms,
+    imageLicense: imageDraftLicense,
+    inlineImage: { image: inlineImage, alt: `Ilustração conceitual gerada por IA: ${visual.inline[1]}`, credit: imageCredit, sourceUrl: imageTerms, license: imageDraftLicense },
     affiliate, affiliateLinkType: 'search', productName: post.product, productPitch: post.pitch,
     affiliateResearch: {
       checkedAt, source: 'Amazon Brasil', tag,
@@ -205,14 +260,18 @@ export const dailyPosts20261203 = drafts.map(post => {
     },
     sources,
     imageResearch: {
-      checkedAt, query: post.imageQuery, status: 'search-performed-commercial-rights-not-confirmed',
-      method: 'Pesquisa visual feita para a pauta; as imagens encontradas não tiveram autorização de uso comercial confirmada. Nenhuma imagem de terceiro foi incorporada.',
-      findings: post.imageFindings, assets: [],
+      checkedAt, query: post.imageQuery, status: 'generated-contextual-original-ai-draft', generator: 'OpenAI ImageGen',
+      method: 'Busca visual feita; não foi confirmado par de imagens reais com licença comercial. Foram geradas duas ilustrações conceituais originais e distintas. Não são capturas nem arte oficial.',
+      findings: `${post.imageFindings} Duas ilustrações conceituais de IA foram anexadas ao rascunho; para publicação, substituir por imagens reais com licença comercial confirmada.`,
+      assets: [
+        { file: coverImage, tool: 'OpenAI ImageGen', prompt: visual.cover[2] },
+        { file: inlineImage, tool: 'OpenAI ImageGen', prompt: visual.inline[2] },
+      ],
     },
     relevanceDate: today, relevanceUpdatedAt: checkedAt, relevanceScore: post.score,
     relevanceBreakdown: post.breakdown, relevanceReason: post.reason,
     relevanceSignals: post.signal.map(([label, url]) => ({ label, url, sameDayVerified: true })),
-    draftNotes: 'Texto e pesquisa editorial preparados. Para publicar, localizar duas imagens reais e distintas com licença comercial confirmada e validar a busca Amazon e a tag do portal.',
+    draftNotes: 'Texto e pesquisa editorial preparados. As duas imagens atuais são ilustrações conceituais geradas por IA e não cumprem a exigência de imagens reais para publicação. Validar a busca Amazon e a tag do portal antes de publicar.',
     updatedAt: today,
   };
 });
