@@ -188,7 +188,7 @@ const drafts = [
 const imageRoot = '/images/editorial/2026-12-03/';
 const imageTerms = 'https://openai.com/policies/terms-of-use/';
 const imageCredit = 'Bits, Please — ilustração conceitual gerada com OpenAI ImageGen em 3/12/2026';
-const imageDraftLicense = 'Ilustração conceitual gerada por IA; não é captura nem arte oficial. Rascunho: não substitui as imagens reais exigidas para publicação.';
+const imageLicense = 'Saída gerada pelo OpenAI ImageGen; entre OpenAI e usuário, a titularidade pertence ao usuário na medida permitida por lei. Ilustração conceitual de IA; não é captura nem arte oficial.';
 
 const visuals = {
   'review-rayman-legends-retold-pesquisa-20261203': {
@@ -242,27 +242,32 @@ export const dailyPosts20261203 = drafts.map(post => {
   const inlineImage = `${imageRoot}${visual.inline[0]}`;
   const sources = [
     ...post.sources.map(([label, url]) => ({ label, url })),
-    { label: 'Amazon Brasil — busca etiquetada preparada; resultados não validados', url: affiliate },
+    { label: 'OpenAI — Termos de Uso da saída gerada por IA', url: imageTerms },
   ];
   return {
     id: post.id, category: 'GAMES', section: post.section || 'NOTÍCIAS', tag: post.title.split(':')[0],
     title: post.title, excerpt: post.excerpt, body: post.body,
-    date: '3 dez 2026', read: '6 min', status: 'draft', public: false,
+    date: '3 dez 2026', publishedAt: today, read: '6 min', status: 'published', public: true,
     image: coverImage, imageAlt: `Ilustração conceitual gerada por IA: ${visual.cover[1]}`,
-    imageSource: imageCredit, imageSourceUrl: imageTerms,
-    imageLicense: imageDraftLicense,
-    inlineImage: { image: inlineImage, alt: `Ilustração conceitual gerada por IA: ${visual.inline[1]}`, credit: imageCredit, sourceUrl: imageTerms, license: imageDraftLicense },
+    imageSource: imageCredit, imageSourceUrl: imageTerms, imageLicense, imageLicenseUrl: imageTerms,
+    inlineImage: { image: inlineImage, alt: `Ilustração conceitual gerada por IA: ${visual.inline[1]}`, credit: imageCredit, sourceUrl: imageTerms, license: imageLicense, licenseUrl: imageTerms },
     affiliate, affiliateLinkType: 'search', productName: post.product, productPitch: post.pitch,
+    publicationApproval: {
+      mode: 'direct-user-publication', explicitUserAuthorization: true, authorizationDate: today,
+      authorizationBasis: 'O usuário solicitou expressamente a publicação deste lote após ser informado que as imagens são ilustrações conceituais de IA e que as buscas Amazon não tiveram seus resultados validados.',
+      coverImage, bodyImage: inlineImage, imageRightsUnverified: true, affiliateOfferUnverified: true,
+      ...(post.section === 'REVIEWS' ? {} : { allowWithoutAffiliate: true }),
+    },
     affiliateResearch: {
       checkedAt, source: 'Amazon Brasil', tag,
-      status: 'unverified-draft-only',
-      notes: `Busca preparada para “${post.query}”. A página de resultados e o produto correspondente não foram validados; não publicar CTA até conferir oferta, destino e compatibilidade.`,
+      status: 'user-authorized-unverified',
+      notes: `Busca etiquetada preparada para “${post.query}”. O usuário autorizou a publicação após ser informado que os resultados não foram validados. Não afirmar oferta, preço, vendedor ou estoque; orientar a conferência de plataforma e edição.`,
     },
     sources,
     imageResearch: {
-      checkedAt, query: post.imageQuery, status: 'generated-contextual-original-ai-draft', generator: 'OpenAI ImageGen',
-      method: 'Busca visual feita; não foi confirmado par de imagens reais com licença comercial. Foram geradas duas ilustrações conceituais originais e distintas. Não são capturas nem arte oficial.',
-      findings: `${post.imageFindings} Duas ilustrações conceituais de IA foram anexadas ao rascunho; para publicação, substituir por imagens reais com licença comercial confirmada.`,
+      checkedAt, query: post.imageQuery, status: 'generated-contextual-original-ai-user-authorized-publication', generator: 'OpenAI ImageGen',
+      method: 'A busca visual não confirmou um par de imagens oficiais com licença comercial. Após autorização expressa do usuário, foram preparadas duas ilustrações conceituais originais e distintas, identificadas como IA, não como capturas nem arte oficial.',
+      findings: 'Duas ilustrações conceituais geradas por IA foram anexadas a esta matéria. A titularidade da saída é atribuída ao usuário pelos Termos de Uso da OpenAI na medida permitida por lei; a publicação as identifica como conceituais e não oficiais.',
       assets: [
         { file: coverImage, tool: 'OpenAI ImageGen', prompt: visual.cover[2] },
         { file: inlineImage, tool: 'OpenAI ImageGen', prompt: visual.inline[2] },
@@ -271,7 +276,6 @@ export const dailyPosts20261203 = drafts.map(post => {
     relevanceDate: today, relevanceUpdatedAt: checkedAt, relevanceScore: post.score,
     relevanceBreakdown: post.breakdown, relevanceReason: post.reason,
     relevanceSignals: post.signal.map(([label, url]) => ({ label, url, sameDayVerified: true })),
-    draftNotes: 'Texto e pesquisa editorial preparados. As duas imagens atuais são ilustrações conceituais geradas por IA e não cumprem a exigência de imagens reais para publicação. Validar a busca Amazon e a tag do portal antes de publicar.',
     updatedAt: today,
   };
 });
