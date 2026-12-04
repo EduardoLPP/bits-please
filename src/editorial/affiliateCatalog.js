@@ -247,6 +247,15 @@ const publishWithoutProductPhoto = new Set([
 ]);
 
 const affiliateIntentIds = new Set([
+  'a-game-about-digging-hole-together-lancamento-20261204',
+  'activision-methodical-games-proximo-halo-20261204',
+  'fate-extra-record-demo-dezembro-20261204',
+  'xbox-indie-selects-dezembro-2026-20261204',
+  'xbox-free-play-days-dezembro-2026-20261204',
+  'marvel-iron-man-game-trailer-20261204',
+  'witcher-tga-teaser-20261204',
+  'killing-floor-3-cold-rage-update-20261204',
+  'hunger-early-access-steam-20261204',
   'switch-2-microsd-express-guia',
   'ps5-ssd-m2-escolha-instalacao',
   'monitor-gamer-hz-vrr-guia',

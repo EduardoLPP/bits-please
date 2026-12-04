@@ -550,6 +550,30 @@ function readPosts(){
    localStorage.setItem('bitsplease_publish_daily_20261203_v1','1');
    needsSave=true;
   }
+  if(!localStorage.getItem('bitsplease_editorial_images_20261204_v1')){
+   clean=clean.map(post=>{
+    const seed=seeds.get(post.id);
+    if(seed?.relevanceDate!=='2026-12-04'||seed.imageResearch?.assets?.length!==2||post.status==='published'||post.imageResearch?.assets?.length===2)return post;
+    needsSave=true;
+    return {...post,image:seed.image,imageAlt:seed.imageAlt,imageSource:seed.imageSource,imageSourceUrl:seed.imageSourceUrl,imageLicense:seed.imageLicense,imageLicenseUrl:seed.imageLicenseUrl,inlineImage:seed.inlineImage,imageResearch:seed.imageResearch,draftNotes:seed.draftNotes,status:'draft',public:false};
+   });
+   localStorage.setItem('bitsplease_editorial_images_20261204_v1','1');
+   needsSave=true;
+  }
+  if(!localStorage.getItem('bitsplease_publish_daily_20261204_v1')){
+   const publishFields=['title','category','section','tag','excerpt','body','status','public','date','publishedAt','updatedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','sources','relevanceDate','relevanceUpdatedAt','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals'];
+   const publishSeeds=allEditorialPosts.filter(post=>post.relevanceDate==='2026-12-04'&&post.publicationApproval?.explicitUserAuthorization===true);
+   for(const seed of publishSeeds){
+    const existingIndex=clean.findIndex(post=>post.id===seed.id),existing=existingIndex>=0?clean[existingIndex]:{};
+    const merged={...existing,...Object.fromEntries(publishFields.filter(field=>seed[field]!==undefined).map(field=>[field,seed[field]]))};
+    delete merged.draftNotes;
+    const published=preparePublicationStatus(merged);
+    if(existingIndex>=0)clean[existingIndex]=published;else clean.push(published);
+    needsSave=true;
+   }
+   localStorage.setItem('bitsplease_publish_daily_20261204_v1','1');
+   needsSave=true;
+  }
   if(!localStorage.getItem('bitsplease_publish_reviewed_news_20261201_v1')){
    const publishFields=['title','category','section','tag','excerpt','body','status','public','date','publishedAt','updatedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','sources','relevanceDate','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals','relevanceUpdatedAt'];
    for(const id of reviewedPublicationIds){
