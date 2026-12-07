@@ -105,15 +105,15 @@ export const dailyPosts20261207Additional = drafts.map(post => {
   const image = { image: bodyImage, alt: post.bodyAlt, credit, sourceUrl: aiTerms, license: 'Imagem conceitual original gerada por IA; termos da OpenAI', licenseUrl: aiTerms };
   return {
     ...post,
-    date: '7 dez 2026', publishedAt: '2026-12-07', updatedAt: '2026-12-07', read: '5 min', status: 'draft', public: false,
+    date: '7 dez 2026', publishedAt: '2026-12-07', updatedAt: '2026-12-07', read: '5 min', status: 'published', public: true,
     image: cover, imageAlt: post.coverAlt, imageSource: credit, imageSourceUrl: aiTerms, imageLicense: 'Imagem conceitual original gerada por IA; termos da OpenAI', imageLicenseUrl: aiTerms,
     inlineImage: image, additionalImages: [],
     affiliate, affiliateLinkType: 'search', productName: post.product, productPitch: post.pitch,
-    affiliateResearch: { checkedAt, source: 'Amazon Brasil', tag, status: 'unverified', notes: 'Busca etiquetada preparada, mas não foi possível validar resultados, destino ou correspondência do CTA nesta execução. Manter em rascunho até a conferência.' },
+    affiliateResearch: { checkedAt, source: 'Amazon Brasil', tag, status: 'user-authorized-unverified', notes: 'CTA é uma busca Amazon Brasil com a tag do portal. A oferta exata, vendedor, estoque e preço não foram confirmados; conferir na página da Amazon.' },
+    publicationApproval: { mode: 'direct-user-publication', explicitUserAuthorization: true, authorizationDate: '2026-12-07', authorizationBasis: 'O usuário solicitou explicitamente a publicação do lote de 7/12/2026 nesta conversa; a busca etiquetada não afirma oferta, preço, vendedor ou disponibilidade confirmados.', coverImage: cover, bodyImage, affiliateOfferUnverified: true },
     imageResearch: { checkedAt, query: post.imageQuery, status: 'generated-contextual-original-ai', generator: 'OpenAI ImageGen', method: 'Busca visual executada; imagens públicas consultadas não apresentaram par com autorização comercial confirmada. Duas ilustrações conceituais próprias foram geradas para a pauta.', prompts: [post.promptCover, post.promptBody], assets: [cover, bodyImage], notes: 'As imagens são distintas e não são capturas, fotografias, produtos nem artes oficiais.' },
     relevanceDate: '2026-12-07', relevanceUpdatedAt: checkedAt, relevanceScore: post.score, relevanceBreakdown: post.breakdown,
     relevanceReason: post.reason, relevanceSignals: post.signals.map(([label, url, sameDayVerified]) => ({ label, url, sameDayVerified })),
-    sources: [...post.sources.map(([label, url]) => ({ label, url })), { label: 'Amazon Brasil — busca do produto relacionado, ainda não verificada', url: affiliate }],
-    draftNotes: 'Texto e fontes preparados, duas ilustrações conceituais originais identificadas como IA anexadas e CTA etiquetado em rascunho. Não publicar até validar funcionamento e pertinência do destino Amazon.'
+    sources: [...post.sources.map(([label, url]) => ({ label, url })), { label: 'Amazon Brasil — busca etiquetada; oferta específica não confirmada', url: affiliate }],
   };
 });

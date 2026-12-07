@@ -247,6 +247,16 @@ const publishWithoutProductPhoto = new Set([
 ]);
 
 const affiliateIntentIds = new Set([
+  'review-dragon-quest-monsters-withered-world-20261207',
+  'path-of-exile-2-10-lancamento-completo-20261207',
+  'phasmophobia-edgefield-winters-jest-20261207',
+  'minecraft-deep-freeze-conteudo-20261207',
+  'marvel-wolverine-update-dezembro-2026',
+  'deep-rock-galactic-season-07-console-steam-20261207',
+  'jurassic-world-evolution-3-sanctuary-update-16-20261207',
+  'the-game-awards-2026-horario-brasil-como-assistir',
+  'ps-plus-jogos-dezembro-2026-ate-quando-resgatar',
+  'coral-island-switch-2-update-14-lancamento-20261207',
   'a-game-about-digging-hole-together-lancamento-20261204',
   'activision-methodical-games-proximo-halo-20261204',
   'fate-extra-record-demo-dezembro-20261204',

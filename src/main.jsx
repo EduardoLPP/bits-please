@@ -574,6 +574,20 @@ function readPosts(){
    localStorage.setItem('bitsplease_publish_daily_20261204_v1','1');
    needsSave=true;
   }
+  if(!localStorage.getItem('bitsplease_publish_daily_20261207_v1')){
+   const publishFields=['title','category','section','tag','excerpt','body','status','public','date','publishedAt','updatedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','sources','relevanceDate','relevanceUpdatedAt','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals'];
+   const publishSeeds=allEditorialPosts.filter(post=>post.relevanceDate==='2026-12-07'&&post.publishedAt==='2026-12-07'&&post.publicationApproval?.explicitUserAuthorization===true);
+   for(const seed of publishSeeds){
+    const existingIndex=clean.findIndex(post=>post.id===seed.id),existing=existingIndex>=0?clean[existingIndex]:{};
+    const merged={...existing,...Object.fromEntries(publishFields.filter(field=>seed[field]!==undefined).map(field=>[field,seed[field]]))};
+    delete merged.draftNotes;
+    const published=preparePublicationStatus(merged);
+    if(existingIndex>=0)clean[existingIndex]=published;else clean.push(published);
+    needsSave=true;
+   }
+   localStorage.setItem('bitsplease_publish_daily_20261207_v1','1');
+   needsSave=true;
+  }
   if(!localStorage.getItem('bitsplease_publish_reviewed_news_20261201_v1')){
    const publishFields=['title','category','section','tag','excerpt','body','status','public','date','publishedAt','updatedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','sources','relevanceDate','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals','relevanceUpdatedAt'];
    for(const id of reviewedPublicationIds){
