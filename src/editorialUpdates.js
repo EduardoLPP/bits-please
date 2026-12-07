@@ -19,6 +19,7 @@ import { dailyPosts20261202 } from './editorial/2026-12-02.js';
 import { dailyPosts20261203 } from './editorial/2026-12-03.js';
 import { dailyPosts20261204 } from './editorial/2026-12-04.js';
 import { dailyPosts20261207 } from './editorial/2026-12-07.js';
+import { dailyPosts20261207Additional } from './editorial/2026-12-07-additional.js';
 
 const launchDay = '2026-11-19';
 const launchDayCheckedAt = '2026-11-19T08:02:00-03:00';
@@ -55,6 +56,7 @@ const refreshLaunchDayHighlight = post => {
 };
 
 export const editorialUpdates = [
+  ...dailyPosts20261207Additional,
   ...dailyPosts20261207,
   ...dailyPosts20261127,
   ...dailyPosts20261127Additional,
