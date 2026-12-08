@@ -212,7 +212,7 @@ Stage Tour chega às quatro plataformas citadas em 10 de dezembro. A busca abaix
 export const dailyPosts20261208 = drafts.map(post => ({
   id: post.id, section: post.section, category: post.category, tag: post.tag,
   title: post.title, excerpt: post.excerpt, body: post.body,
-  date: '8 dez 2026', read: '6 min', status: 'draft',
+  date: '8 dez 2026', publishedAt: '2026-12-08', read: '6 min', status: 'published', public: true,
   image: `${root}${post.images[0]}`, imageAlt: post.alts[0], imageSource: credit, imageSourceUrl: aiTerms,
   imageLicense: 'Imagem original gerada por IA; termos da OpenAI', imageLicenseUrl: aiTerms,
   inlineImage: { image: `${root}${post.images[1]}`, alt: post.alts[1], credit, sourceUrl: aiTerms, license: 'Imagem original gerada por IA; termos da OpenAI', licenseUrl: aiTerms },
@@ -223,6 +223,6 @@ export const dailyPosts20261208 = drafts.map(post => ({
   sources: post.sources.map(([label, url]) => ({ label, url })),
   affiliate: affiliate(post.query), affiliateLinkType: 'search', productName: post.product,
   productPitch: `Busca Amazon Brasil por ${post.product}; confirme produto, plataforma, edição, região e vendedor na loja. ${commission}`,
-  affiliateResearch: { status: 'user-authorized-unverified', externalValidationBlocked: true, tag, checkedAt, notes: 'Busca pertinente montada no padrão oficial existente no projeto. A ferramenta web não acessou a Amazon Brasil nesta execução, então resultado e destino final ainda precisam de conferência externa. O artigo permanece em rascunho.' },
-  draftNotes: 'Artigo completo e duas ilustrações específicas geradas e salvas. Pendente: validar link/tag Amazon e confirmar a renderização do CTA no painel administrativo. Não publicar até verificar o destino.',
+  affiliateResearch: { status: 'user-authorized-unverified', externalValidationBlocked: true, tag, checkedAt, notes: 'Busca Amazon Brasil com tag do portal; destino e resultados não foram validados porque a loja não abriu nesta execução. Não afirmar preço, vendedor ou disponibilidade.' },
+  publicationApproval: { mode: 'direct-user-publication', explicitUserAuthorization: true, authorizationDate: '2026-12-08', authorizationBasis: 'O usuário solicitou explicitamente a publicação do lote em 8/12/2026 após ser informado de que os links da Amazon Brasil não puderam ser validados; não afirmar oferta, preço, vendedor ou estoque.', coverImage: `${root}${post.images[0]}`, bodyImage: `${root}${post.images[1]}`, affiliateOfferUnverified: true },
 }));

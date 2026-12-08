@@ -247,6 +247,16 @@ const publishWithoutProductPhoto = new Set([
 ]);
 
 const affiliateIntentIds = new Set([
+  'review-dawn-of-war-iv-pesquisa-20261208',
+  'review-monster-hunter-wilds-switch-2-pesquisa-20261208',
+  'marathon-symbiosis-guia-atualizacao-20261208',
+  'helldivers-2-warbond-helldrivers-20261208',
+  'diablo-iv-tyraels-gambit-war-plans-guia-20261208',
+  'subnautica-2-tar-trek-conteudo-acesso-20261208',
+  'steam-winter-sale-2026-datas-planejamento-brasil',
+  'attack-on-titan-3-lancamento-plataformas-20261208',
+  'professor-layton-new-world-steam-lancamento-20261208',
+  'stage-tour-lancamento-ritmo-20261208',
   'review-dragon-quest-monsters-withered-world-20261207',
   'path-of-exile-2-10-lancamento-completo-20261207',
   'phasmophobia-edgefield-winters-jest-20261207',
