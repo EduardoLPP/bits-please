@@ -310,7 +310,9 @@ export function applyAffiliateCatalog(posts) {
     } : null;
     const offer = eligible ? affiliateCatalog[post.id] || sourceOffer : null;
     const userAuthorizedUnverifiedSearch = post.publicationApproval?.explicitUserAuthorization === true
-      && post.affiliateResearch?.status === 'user-authorized-unverified';
+      && post.affiliateResearch?.status === 'user-authorized-unverified'
+      || post.affiliateResearch?.status === 'user-authorized-unverified'
+      && post.affiliateResearch?.externalValidationBlocked === true;
     const sources = offer
       ? [...(post.sources || []).filter(entry => !/Amazon(?: Brasil|\.com\.br)/i.test(entry.label || '')), source(userAuthorizedUnverifiedSearch ? 'Amazon Brasil — busca etiquetada; resultados não verificados' : 'Amazon Brasil — produto recomendado', offer.affiliate)]
       : hadAffiliateOffer
@@ -345,7 +347,7 @@ export function applyAffiliateCatalog(posts) {
           ...(post.affiliateResearch || {}),
           tag: affiliateTag,
           status: offer.affiliateLinkType === 'search' ? 'tagged-amazon-search' : 'amazon-brazil-product-link',
-          checkedAt: post.relevanceDate === '2026-11-17' ? '2026-11-17' : '2026-11-16',
+          checkedAt: post.affiliateResearch?.checkedAt || (post.relevanceDate === '2026-11-17' ? '2026-11-17' : '2026-11-16'),
           notes: offer.affiliateLinkType === 'search'
             ? 'Busca Amazon Brasil com tag do portal; resultados, edição, preço e estoque precisam ser confirmados na página da loja. Foto do produto é opcional.'
             : 'Link direto Amazon Brasil conferido para o produto e a plataforma indicados. Preço e disponibilidade podem mudar; foto do produto é opcional.',

@@ -20,6 +20,7 @@ import { dailyPosts20261203 } from './editorial/2026-12-03.js';
 import { dailyPosts20261204 } from './editorial/2026-12-04.js';
 import { dailyPosts20261207 } from './editorial/2026-12-07.js';
 import { dailyPosts20261207Additional } from './editorial/2026-12-07-additional.js';
+import { dailyPosts20261208 } from './editorial/2026-12-08.js';
 
 const launchDay = '2026-11-19';
 const launchDayCheckedAt = '2026-11-19T08:02:00-03:00';
@@ -27,6 +28,26 @@ const launchDaySignals = [
   { label: 'Rockstar Games — data e plataformas oficiais de GTA VI', url: 'https://www.rockstargames.com/VI' },
   { label: 'ABC News — cobertura publicada no dia do lançamento', url: 'https://www.abc.net.au/news/2026-11-19/gta-vi-smashes-expectations-after-overnight-launch/107401924' },
 ];
+const todayCheckedAt = '2026-12-08T07:00:00-03:00';
+const refreshTodayHighlights = post => {
+  if (post.id !== 'minecraft-deep-freeze-conteudo-20261207') return post;
+  const signals = [
+    { label: 'Mojang — Deep Freeze marcado para 8/12', url: 'https://www.minecraft.net/en-us/article/deep-freeze-official-release-date', sameDayVerified: true },
+    { label: 'Mojang — Release Candidate 2 de Java 26.4, publicada em 7/12, antecede o lançamento de hoje', url: 'https://www.minecraft.net/nl-nl/article/minecraft-26-4-release-candidate-2', sameDayVerified: false },
+  ];
+  return {
+    ...post,
+    title: 'Minecraft Deep Freeze chega hoje: versões Java 26.4 e Bedrock 26.70',
+    excerpt: 'A Mojang marca a estreia do drop para 8 de dezembro. Veja o que muda nas cavernas de gelo e como conferir a atualização no launcher ou console.',
+    date: '8 dez 2026',
+    relevanceDate: '2026-12-08', relevanceUpdatedAt: todayCheckedAt,
+    relevanceScore: 90,
+    relevanceBreakdown: { timeliness: 29, publicInterest: 22, franchiseReach: 20, sourceReliability: 14, brazilUtility: 5 },
+    relevanceReason: 'Atualização gratuita de uma das maiores franquias do setor chega hoje; Mojang confirma a data e as notas de pré-lançamento registram a versão Java 26.4.',
+    relevanceSignals: signals,
+    sources: [...post.sources, { label: 'Mojang — Release Candidate 2 de Java 26.4', url: 'https://www.minecraft.net/nl-nl/article/minecraft-26-4-release-candidate-2' }],
+  };
+};
 const refreshLaunchDayHighlight = post => {
   if (post.id === 'gta-vi-review-reviews-terceiros-20261118') {
     return {
@@ -56,7 +77,8 @@ const refreshLaunchDayHighlight = post => {
 };
 
 export const editorialUpdates = [
-  ...dailyPosts20261207Additional,
+  ...dailyPosts20261208,
+  ...dailyPosts20261207Additional.map(refreshTodayHighlights),
   ...dailyPosts20261207,
   ...dailyPosts20261127,
   ...dailyPosts20261127Additional,
