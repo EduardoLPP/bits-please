@@ -22,6 +22,7 @@ import { dailyPosts20261207 } from './editorial/2026-12-07.js';
 import { dailyPosts20261207Additional } from './editorial/2026-12-07-additional.js';
 import { dailyPosts20261208 } from './editorial/2026-12-08.js';
 import { dailyPosts20261209 } from './editorial/2026-12-09.js';
+import { dailyPosts20261210 } from './editorial/2026-12-10.js';
 
 const launchDay = '2026-11-19';
 const launchDayCheckedAt = '2026-11-19T08:02:00-03:00';
@@ -30,7 +31,27 @@ const launchDaySignals = [
   { label: 'ABC News — cobertura publicada no dia do lançamento', url: 'https://www.abc.net.au/news/2026-11-19/gta-vi-smashes-expectations-after-overnight-launch/107401924' },
 ];
 const todayCheckedAt = '2026-12-08T07:00:00-03:00';
+const dec10CheckedAt = '2026-12-10T08:42:00-03:00';
 const refreshTodayHighlights = post => {
+  if (post.id === 'the-game-awards-2026-horario-brasil-como-assistir') {
+    const signals = [
+      { label: 'The Game Awards — página oficial confirma a transmissão gratuita e 21h30 no Brasil hoje', url: 'https://thegameawards.com/watch', sameDayVerified: false },
+      { label: 'MeriStation — horário regional atualizado em 10/12', url: 'https://as.com/meristation/noticias/a-que-hora-son-los-goty-2026-horario-como-y-donde-ver-the-game-awards-en-espana-y-latinoamerica-f202612-n/', sameDayVerified: true },
+    ];
+    return {
+      ...post,
+      title: 'The Game Awards 2026 acontece hoje às 21h30 no Brasil; veja onde assistir',
+      excerpt: 'A transmissão oficial é gratuita e começa às 21h30 no horário de Brasília. YouTube e Twitch estão entre os canais listados pela organização.',
+      date: '10 dez 2026',
+      body: post.body.replace('A votação dos fãs termina em 9 de dezembro às 18h do Pacífico, isto é, 23h em Brasília.', 'A votação dos fãs terminou em 9 de dezembro às 18h do Pacífico, isto é, 23h em Brasília.'),
+      relevanceDate: '2026-12-10', relevanceUpdatedAt: dec10CheckedAt,
+      relevanceScore: 95,
+      relevanceBreakdown: { timeliness: 30, publicInterest: 25, franchiseReach: 18, sourceReliability: 14, brazilUtility: 8 },
+      relevanceReason: 'A cerimônia e as estreias mundiais acontecem hoje à noite; a organização confirma horário brasileiro e transmissão gratuita, com cobertura especializada atualizada no mesmo dia.',
+      relevanceSignals: signals,
+      sources: [...post.sources, ...signals.map(({ label, url }) => ({ label, url }))],
+    };
+  }
   if (post.id !== 'minecraft-deep-freeze-conteudo-20261207') return post;
   const signals = [
     { label: 'Mojang — Deep Freeze marcado para 8/12', url: 'https://www.minecraft.net/en-us/article/deep-freeze-official-release-date', sameDayVerified: true },
@@ -78,6 +99,7 @@ const refreshLaunchDayHighlight = post => {
 };
 
 export const editorialUpdates = [
+  ...dailyPosts20261210,
   ...dailyPosts20261209,
   ...dailyPosts20261208,
   ...dailyPosts20261207Additional.map(refreshTodayHighlights),
