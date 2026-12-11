@@ -620,6 +620,21 @@ function readPosts(){
    localStorage.setItem('bitsplease_publish_no_product_news_20261201_v1','1');
    needsSave=true;
   }
+  if(!localStorage.getItem('bitsplease_publish_daily_20261211_v1')){
+   const publishFields=['title','category','section','tag','excerpt','body','status','public','date','publishedAt','updatedAt','read','seoTitle','seoDescription','publicationApproval','image','imageAlt','imageSource','imageSourceUrl','imageLicense','imageLicenseUrl','inlineImage','additionalImages','imageResearch','affiliate','affiliateLinkType','affiliateResearch','productName','productPitch','sources','relevanceDate','relevanceUpdatedAt','relevanceScore','relevanceBreakdown','relevanceReason','relevanceSignals'];
+   const publishSeeds=allEditorialPosts.filter(post=>post.relevanceDate==='2026-12-11'&&post.publicationApproval?.explicitUserAuthorization===true);
+   for(const seed of publishSeeds){
+    const existingIndex=clean.findIndex(post=>post.id===seed.id),existing=existingIndex>=0?clean[existingIndex]:{};
+    if(existingIndex>=0&&existing.status!=='draft'&&existing.public!==false)continue;
+    const updated={...existing,...Object.fromEntries(publishFields.filter(field=>seed[field]!==undefined).map(field=>[field,seed[field]]))};
+    delete updated.draftNotes;
+    const published=preparePublicationStatus(updated);
+    if(existingIndex>=0)clean[existingIndex]=published;else clean.push(published);
+    needsSave=true;
+   }
+   localStorage.setItem('bitsplease_publish_daily_20261211_v1','1');
+   needsSave=true;
+  }
   const ids=new Set(clean.map(p=>p.id));
   const posts=[...allEditorialPosts.filter(p=>!ids.has(p.id)),...clean].map(post=>labelResearchReview(preparePublicationStatus(post)));
   if(needsSave)localStorage.setItem('orbita_posts',JSON.stringify(posts));

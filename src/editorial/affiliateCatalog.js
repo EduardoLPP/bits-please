@@ -247,6 +247,15 @@ const publishWithoutProductPhoto = new Set([
 ]);
 
 const affiliateIntentIds = new Set([
+  'silksong-sea-of-sorrow-lancamento-20261211',
+  'armored-core-prisoners-vigil-anuncio-20261211',
+  'marvel-rivals-dracula-temporada-115-20261211',
+  'bioshock-remake-memento-mori-anuncio-20261211',
+  'playstation-wrap-up-2026-brasil-acesso-20261211',
+  'the-game-awards-2026-resultado-gta-vi-20261211',
+  'resident-evil-veronica-trailer-2027-20261211',
+  'monster-hunter-wilds-ascendance-beta-datas-20261211',
+  'back-4-blood-2-data-plataformas-20261211',
   'review-dawn-of-war-iv-pesquisa-20261208',
   'review-monster-hunter-wilds-switch-2-pesquisa-20261208',
   'marathon-symbiosis-guia-atualizacao-20261208',
