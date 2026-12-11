@@ -8,6 +8,7 @@ import { retiredEditorialPostIds } from '../src/editorial/curation.js';
 import { labelResearchReview } from '../src/editorial/reviewMethod.js';
 import { applyReviewedPublicationApprovals } from '../src/editorial/publicationApprovals.js';
 import { preparePublicationStatus } from '../src/editorial/publicationStatus.js';
+import { shouldShowAffiliateOffer } from '../src/editorial/affiliateOfferPolicy.js';
 
 const siteUrl = (process.env.SITE_URL || 'https://bits-please.vercel.app').replace(/\/$/, '');
 const distDir = resolve('dist');
@@ -147,6 +148,13 @@ function renderHomeFallback(posts) {
   return `<main id="inicio"><section class="about"><span class="kicker">GAMES · HARDWARE · CULTURA</span><h1>Bits, Please — notícias de games, consoles e PC gamer</h1><p>Notícias, reviews e guias com contexto e fontes para quem vive jogando.</p></section><section class="latest"><div class="section-heading"><div><span class="kicker">ATUALIZAÇÃO CONSTANTE</span><h2>Últimas notícias do universo gamer</h2></div></div><div class="latest-grid"><div class="latest-list">${cards}</div></div></section><nav class="category-strip" aria-label="Editorias">${categories.map(([slug, name]) => `<a href="/categoria/${slug}">${escapeHtml(name)}</a>`).join('')}</nav><section class="useful-tool" aria-labelledby="switch2-tool-title"><div class="useful-tool-inner"><div><span class="kicker">FERRAMENTA GRATUITA</span><h2 id="switch2-tool-title">Seu microSD funciona no Switch 2?</h2><p>Confira se o cartão serve para jogos, capturas ou apenas para importar arquivos do Switch original.</p></div><a class="useful-tool-link" href="/ferramentas/compatibilidade-microsd-switch-2/">Verificar compatibilidade</a></div></section><section class="useful-tool" aria-labelledby="ps5-tool-title"><div class="useful-tool-inner"><div><span class="kicker">CHECKLIST INTERATIVO</span><h2 id="ps5-tool-title">Este SSD M.2 cabe no PS5?</h2><p>Compare interface, capacidade, medidas e dissipação de calor com os requisitos publicados pela Sony.</p></div><a class="useful-tool-link" href="/ferramentas/verificador-ssd-m2-ps5/">Conferir meu SSD</a></div></section></main>${renderInfoFooter()}`;
 }
 
+function prioritizeHomeTools(html) {
+  const pattern = /<section class="useful-tool"[\s\S]*?<\/section>/g;
+  const blocks = [...html.matchAll(pattern)].map(match => match[0]);
+  if (blocks.length !== 2) return html;
+  return html.replace(pattern, '').replace('<section class="latest">', blocks.join('') + '<section class="latest">');
+}
+
 function renderCategoryFallback(name, description, posts) {
   return `<main class="latest"><header class="section-heading"><div><span class="kicker">EDITORIA</span><h1>${escapeHtml(name)}</h1><p>${escapeHtml(description)}</p></div></header><section class="latest-list" aria-label="Matérias de ${escapeHtml(name)}">${posts.map(renderStoryCard).join('')}</section></main>${renderInfoFooter()}`;
 }
@@ -168,7 +176,7 @@ function renderArticleFallback(post) {
   for (const item of post.additionalImages || []) {
     body.push(renderImageFigure(item.image, item.alt, 'article-inline-image', item.credit, item.sourceUrl, item.license, item.licenseUrl));
   }
-  if (post.affiliate && safeUrl(post.affiliate)) {
+  if (shouldShowAffiliateOffer(post) && safeUrl(post.affiliate)) {
     const productImage = post.productImage?.image
       ? `<div class="product-visual"><img src="${escapeHtml(absoluteUrl(post.productImage.image))}" alt="${escapeHtml(post.productImage.alt || post.productName || 'Produto recomendado')}" loading="lazy" decoding="async"/><small>${safeExternalLink(post.productImage.credit || 'Origem da imagem', post.productImage.sourceUrl)}${post.productImage.license ? ` · ${safeExternalLink(post.productImage.license, post.productImage.licenseUrl)}` : ''}</small></div>`
       : '';
@@ -183,7 +191,7 @@ function renderArticleFallback(post) {
   const category = escapeHtml(post.section || post.category || 'GAMES');
   const readTime = escapeHtml(post.read || '');
   const publishedTime = published ? `<time datetime="${escapeHtml(published)}">${dateLabel}</time>` : dateLabel;
-  return `<main class="article-page"><a class="back" href="/">← Voltar ao portal</a><article><header class="article-head"><span class="kicker">${category} · ${publishedTime}${readTime ? ` · ${readTime}` : ''}</span><h1>${title}</h1><p>${escapeHtml(post.excerpt || post.title)}</p></header><img class="article-cover" src="${escapeHtml(absoluteUrl(post.image))}" alt="${escapeHtml(post.imageAlt || post.title)}" fetchpriority="high" decoding="async"/>${post.imageSource ? `<p class="image-credit">Imagem: ${safeExternalLink(post.imageSource, post.imageSourceUrl)}${post.imageLicense ? ` · ${safeExternalLink(post.imageLicense, post.imageLicenseUrl)}` : ''}</p>` : ''}<div class="article-content">${body.join('')}${sources}</div></article></main>${renderInfoFooter()}`;
+  return `<main class="article-page"><a class="back" href="/">← Voltar ao portal</a><article><header class="article-head"><span class="kicker">${category} · ${publishedTime}${readTime ? ` · ${readTime}` : ''}</span><h1>${title}</h1><p>${escapeHtml(post.excerpt || post.title)}</p><p class="article-byline">Por <a href="/sobre">Redação Bits, Please</a> · <a href="/sobre#como-fazemos">como apuramos</a></p></header><img class="article-cover" src="${escapeHtml(absoluteUrl(post.image))}" alt="${escapeHtml(post.imageAlt || post.title)}" fetchpriority="high" decoding="async"/>${post.imageSource ? `<p class="image-credit">Imagem: ${safeExternalLink(post.imageSource, post.imageSourceUrl)}${post.imageLicense ? ` · ${safeExternalLink(post.imageLicense, post.imageLicenseUrl)}` : ''}</p>` : ''}<div class="article-content">${body.join('')}${sources}</div></article></main>${renderInfoFooter()}`;
 }
 
 const publishedPosts = [...new Map(allPosts
@@ -204,7 +212,7 @@ const homepage = withRootContent(applySeo(template, {
   image: absoluteUrl(publishedPosts.find(post => post.image)?.image),
   imageAlt: publishedPosts.find(post => post.image)?.imageAlt || 'Notícias de games, consoles e PC gamer',
   structuredData: websiteSchema,
-}), renderHomeFallback(publishedPosts));
+}), prioritizeHomeTools(renderHomeFallback(publishedPosts)));
 await writeFile(resolve(distDir, 'index.html'), homepage);
 
 const sitemapUrls = [
@@ -252,7 +260,7 @@ for (const post of publishedPosts) {
     image: images.length ? images : [image],
     ...(published ? { datePublished: published } : {}),
     ...(modified ? { dateModified: modified } : {}),
-    author: { '@type': 'Organization', name: 'Bits, Please', url: `${siteUrl}/sobre` },
+    author: { '@type': 'Organization', name: 'Redação Bits, Please', url: `${siteUrl}/sobre` },
     publisher: { '@type': 'Organization', name: 'Bits, Please', url: `${siteUrl}/sobre` },
     articleSection: post.section || post.category,
     inLanguage: 'pt-BR',

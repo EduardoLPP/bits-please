@@ -1,12 +1,13 @@
 import React from 'react';
 import './amazon-offer.css';
+import { shouldShowAffiliateOffer } from './editorial/affiliateOfferPolicy.js';
 
 export function hasProductPhoto(photo) {
   return Boolean(photo?.image && photo.alt && photo.credit && photo.sourceUrl && photo.license && photo.licenseUrl);
 }
 
 export default function AmazonOffer({ article }) {
-  if (!article.affiliate) {
+  if (!shouldShowAffiliateOffer(article)) {
     if (!article.officialLink) return null;
     return <aside className="amazon-offer official-link without-photo" aria-label="Link oficial sem comissão">
       <div className="amazon-offer-copy">

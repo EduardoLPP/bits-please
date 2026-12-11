@@ -247,66 +247,17 @@ const publishWithoutProductPhoto = new Set([
 ]);
 
 const affiliateIntentIds = new Set([
-  'silksong-sea-of-sorrow-lancamento-20261211',
-  'armored-core-prisoners-vigil-anuncio-20261211',
-  'marvel-rivals-dracula-temporada-115-20261211',
-  'bioshock-remake-memento-mori-anuncio-20261211',
-  'playstation-wrap-up-2026-brasil-acesso-20261211',
-  'the-game-awards-2026-resultado-gta-vi-20261211',
-  'resident-evil-veronica-trailer-2027-20261211',
-  'monster-hunter-wilds-ascendance-beta-datas-20261211',
-  'back-4-blood-2-data-plataformas-20261211',
-  'review-dawn-of-war-iv-pesquisa-20261208',
-  'review-monster-hunter-wilds-switch-2-pesquisa-20261208',
-  'marathon-symbiosis-guia-atualizacao-20261208',
-  'helldivers-2-warbond-helldrivers-20261208',
-  'diablo-iv-tyraels-gambit-war-plans-guia-20261208',
-  'subnautica-2-tar-trek-conteudo-acesso-20261208',
-  'steam-winter-sale-2026-datas-planejamento-brasil',
-  'attack-on-titan-3-lancamento-plataformas-20261208',
-  'professor-layton-new-world-steam-lancamento-20261208',
-  'stage-tour-lancamento-ritmo-20261208',
-  'review-dragon-quest-monsters-withered-world-20261207',
-  'path-of-exile-2-10-lancamento-completo-20261207',
-  'phasmophobia-edgefield-winters-jest-20261207',
-  'minecraft-deep-freeze-conteudo-20261207',
-  'marvel-wolverine-update-dezembro-2026',
-  'deep-rock-galactic-season-07-console-steam-20261207',
-  'jurassic-world-evolution-3-sanctuary-update-16-20261207',
-  'the-game-awards-2026-horario-brasil-como-assistir',
-  'ps-plus-jogos-dezembro-2026-ate-quando-resgatar',
-  'coral-island-switch-2-update-14-lancamento-20261207',
-  'a-game-about-digging-hole-together-lancamento-20261204',
-  'activision-methodical-games-proximo-halo-20261204',
-  'fate-extra-record-demo-dezembro-20261204',
-  'xbox-indie-selects-dezembro-2026-20261204',
-  'xbox-free-play-days-dezembro-2026-20261204',
-  'marvel-iron-man-game-trailer-20261204',
-  'witcher-tga-teaser-20261204',
-  'killing-floor-3-cold-rage-update-20261204',
-  'hunger-early-access-steam-20261204',
   'switch-2-microsd-express-guia',
   'ps5-ssd-m2-escolha-instalacao',
   'monitor-gamer-hz-vrr-guia',
   'pc-gamer-equilibrar-cpu-gpu',
   'pc-portatil-escolher-sistema',
-  'gta-vi-ps5-pre-vendas',
-  'barotrauma-home-harbor-lancamento-20261202',
-  'blind-descent-early-access-guia-20261202',
-  'apple-crumble-lancamento-guia-20261202',
-  'zenless-zone-zero-34-lancamento-20261202',
-  'tft-set-19-prismatic-tour-guia-20261202',
-  'subnautica2-tar-trek-o-que-muda-20261202',
-  'review-hades-ii-pesquisa-20261202',
-  'guia-steam-early-access-avaliar-compra-20261202',
-  'path-of-exile-2-10-dezembro-1-0-guia-20261202',
-  'review-barotrauma-pesquisa-20261202',
 ]);
 
 function hasAffiliateIntent(post) {
-  return post.section === 'REVIEWS' || post.category === 'REVIEWS' || affiliateIntentIds.has(post.id);
+  if (post.affiliateEditoriallyRelevant === false) return false;
+  return post.affiliateEditoriallyRelevant === true || affiliateIntentIds.has(post.id);
 }
-
 export function removeAffiliateCallout(body = '') {
   const paragraphs = String(body).trim().split(/\n\s*\n/);
   const finalParagraph = paragraphs.at(-1) || '';
@@ -359,6 +310,7 @@ export function applyAffiliateCatalog(posts) {
 
     const next = {
       ...nextPost,
+      affiliateEditoriallyRelevant: Boolean(offer),
       ...(offer || {}),
       ...(offer ? { affiliateResearch: userAuthorizedUnverifiedSearch
         ? { ...post.affiliateResearch, tag: affiliateTag }

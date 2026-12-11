@@ -18,9 +18,8 @@ export function hasDirectNoAffiliatePublicationAuthorization(post) {
 export function publicationIssues(post) {
   const issues = [];
   const approved = hasDirectPublicationApproval(post);
-  const directNoAffiliate = hasDirectNoAffiliatePublicationAuthorization(post);
 
-  if (!directNoAffiliate && (!/^https:\/\/www\.amazon\.com\.br\//.test(post.affiliate || '') || !/[?&]tag=bitsplease-20(?:&|$)/.test(post.affiliate || ''))) {
+  if (post.affiliate && (!/^https:\/\/www\.amazon\.com\.br\//.test(post.affiliate) || !/[?&]tag=bitsplease-20(?:&|$)/.test(post.affiliate))) {
     issues.push('link de compra Amazon com a tag do portal');
   }
   if (!post.image || !post.imageAlt || !post.imageSource || (!approved && (!post.imageSourceUrl || !post.imageLicense || !post.imageLicenseUrl))) {
@@ -32,7 +31,7 @@ export function publicationIssues(post) {
   if (!approved && (post.additionalImages || []).some(image => !image?.image || !image?.alt || !image?.credit || !image?.sourceUrl || !image?.license || !image?.licenseUrl)) {
     issues.push('crédito e licença confirmados para todas as imagens adicionais');
   }
-  if (!directNoAffiliate && !post.productName) issues.push('nome do produto exato para o botão de compra');
+  if (post.affiliate && (!post.productName || !post.productPitch)) issues.push('contexto e nome do produto para a oferta afiliada');
   return issues;
 }
 
