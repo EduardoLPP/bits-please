@@ -7,7 +7,7 @@ export default [
   {
     "key": "bond",
     "index": 1,
-    "prompt": "Original conceptual editorial illustration, wide landscape 3:2. Subject: airplane cabin sharply tilted with loose papers drifting toward a doorway. Style: flat screenprint in navy and cream; simple readable composition, distinct framing. No text, logos, official artwork, recognizable real people, photographs or product imagery."
+    "prompt": "Original conceptual editorial illustration, landscape 3:2. A closed confidential dossier and a small set of abstract electronic gadgets beside a passport-like booklet without writing, conceptual espionage adventure. Style: ink illustration, restrained red and cream. Clear large shapes, uncluttered composition. No text, logos, official artwork, photorealism or recognizable products."
   },
   {
     "key": "xbox",
@@ -70,9 +70,9 @@ export default [
     "prompt": "Original conceptual editorial illustration, wide landscape 3:2. Subject: overhead pixel-art arena with eight distinct tiny contestants collecting glowing upgrades. Style: minimal cut-paper shapes in teal and ochre; simple readable composition, distinct framing. No text, logos, official artwork, recognizable real people, photographs or product imagery."
   },
   {
-    "key": "pal",
+    "key": "pragmata",
     "index": 0,
-    "prompt": "Original conceptual editorial illustration, wide landscape 3:2. Subject: blue round fictional creature holding an espresso cup beside a digital storefront with a closed sign. Style: restrained watercolor illustration; simple readable composition, distinct framing. No text, logos, official artwork, recognizable real people, photographs or product imagery."
+    "prompt": "Original conceptual editorial illustration, landscape 3:2. A lunar research station with a small astronaut and a childlike android silhouette viewed through a broad window, Pragmata concept. Style: retro science fiction gouache, white and indigo. Clear large shapes, uncluttered composition. No text, logos, official artwork, photorealism or recognizable products."
   },
   {
     "key": "steam",
@@ -80,14 +80,14 @@ export default [
     "prompt": "Original conceptual editorial illustration, wide landscape 3:2. Subject: a closed February demo festival entrance with empty exhibition booths. Style: crisp geometric editorial illustration in blue and orange; simple readable composition, distinct framing. No text, logos, official artwork, recognizable real people, photographs or product imagery."
   },
   {
-    "key": "pal",
+    "key": "pragmata",
     "index": 1,
-    "prompt": "Original conceptual editorial illustration, wide landscape 3:2. Subject: two separate game library cards with a curved refund arrow and a gift ribbon. Style: restrained watercolor illustration; simple readable composition, distinct framing. No text, logos, official artwork, recognizable real people, photographs or product imagery."
+    "prompt": "Original conceptual editorial illustration, landscape 3:2. A luminous geometric hacking puzzle floating above lunar station floor tiles, Pragmata concept. Style: technical risograph, cyan and red. Clear large shapes, uncluttered composition. No text, logos, official artwork, photorealism or recognizable products."
   },
   {
     "key": "cast",
     "index": 0,
-    "prompt": "Original conceptual editorial illustration, wide landscape 3:2. Subject: pixel-art canoe on an Alaskan lake with an angler and a dog at the bow. Style: pixel-inspired graphic illustration; simple readable composition, distinct framing. No text, logos, official artwork, recognizable real people, photographs or product imagery."
+    "prompt": "Original conceptual editorial illustration, landscape 3:2. A small fishing boat on a quiet Canadian lake, a thin fishing line touches concentric ripples, pine silhouettes along the shore. Simple pixel-inspired block print in teal and warm ochre, clean large shapes. Context for an article about the fishing game Cast n Chill. No text, logos, official artwork or photorealism."
   },
   {
     "key": "steam",

@@ -636,6 +636,17 @@ function readPosts(){
    localStorage.setItem('bitsplease_publish_daily_20261211_v1','1');
    needsSave=true;
   }
+  if(!localStorage.getItem('bitsplease_publish_daily_20261221_v1')){
+   for(const seed of allEditorialPosts.filter(post=>post.relevanceDate==='2026-12-21'&&post.publicationApproval?.explicitUserAuthorization===true)){
+    const index=clean.findIndex(post=>post.id===seed.id);
+    if(index>=0&&(clean[index].status==='draft'||clean[index].public===false)){
+     clean[index]=preparePublicationStatus({...clean[index],...seed});
+     delete clean[index].draftNotes;
+     needsSave=true;
+    }
+   }
+   localStorage.setItem('bitsplease_publish_daily_20261221_v1','1');
+  }
   const ids=new Set(clean.map(p=>p.id));
   const posts=[...allEditorialPosts.filter(p=>!ids.has(p.id)),...clean].map(post=>labelResearchReview(preparePublicationStatus(post)));
   if(needsSave)localStorage.setItem('orbita_posts',JSON.stringify(posts));
